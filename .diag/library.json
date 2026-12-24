@@ -1,0 +1,23 @@
+{
+  "merges": [],
+  "version": 1,
+  "entries": [
+    {
+      "id": "session-919262cfd71cb29b0bfbd27df7f83948baf485b01a4018d2a9c287b86fd5a8d6",
+      "source": "/tmp/ttt-fixtures/synthetic-a.xrk",
+      "name": "Synthetic Parity",
+      "metadataEdited": false,
+      "driver": "Synthetic Driver",
+      "track": "Synthetic Track",
+      "recordedAt": "2026-10-14 12:00:00",
+      "lapCount": 4,
+      "channelCount": 10,
+      "contentVersion": "919262cfd71cb29b0bfbd27df7f83948baf485b01a4018d2a9c287b86fd5a8d6",
+      "lastUsed": 1798134958765,
+      "workspace": null,
+      "corners": {},
+      "status": "ready"
+    }
+  ],
+  "activeSessionId": "session-919262cfd71cb29b0bfbd27df7f83948baf485b01a4018d2a9c287b86fd5a8d6"
+}

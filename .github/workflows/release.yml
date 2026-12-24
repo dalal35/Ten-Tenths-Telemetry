@@ -87,6 +87,22 @@ jobs:
           npm run build:mac
       - name: Inspect and stage native artifacts
         run: node scripts/stage-release-artifacts.mjs macos "${{ runner.temp }}/ttt-release"
+      - name: TEMPORARY packaged app YouTube and playback check
+        continue-on-error: true
+        env:
+          OUT: ${{ runner.temp }}/out
+        run: |
+          mkdir "$RUNNER_TEMP/m"
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/m" "$RUNNER_TEMP"/ttt-release/macos/*.dmg
+          ditto "$RUNNER_TEMP/m/Ten Tenths Telemetry.app" "/Applications/Ten Tenths Telemetry.app"
+          hdiutil detach "$RUNNER_TEMP/m"
+          cp src-tauri/tests/fixtures/windows/long.mp4 .diag/
+          python3 -u .diag/check.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac-check
+          path: ${{ runner.temp }}/out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ttt-macos
