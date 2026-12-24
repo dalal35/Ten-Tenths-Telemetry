@@ -191,6 +191,20 @@ try {
       document.querySelectorAll('.uplot').forEach(plot=>{const host=plot.parentElement;const p=plot.getBoundingClientRect(),h=host.getBoundingClientRect();if(p.width>h.width+2||p.width<h.width-4)failures.push(`plot width ${p.width} / host ${h.width}`);});
       document.querySelectorAll('.analysis-surface canvas').forEach(canvas=>{if(canvas.getBoundingClientRect().width>canvas.parentElement.getBoundingClientRect().width+1)failures.push('advanced canvas overflow');});
       document.querySelectorAll('main button,main select,main input').forEach(control=>{const r=control.getBoundingClientRect();if(r.width&&r.height&&r.top>=0&&r.bottom<=innerHeight&&(r.left<0||r.right>innerWidth+1))failures.push(`clipped control ${control.textContent||control.getAttribute('aria-label')}`);});
+      // Three-digit speeds are the widest reading, so probe with one, not the fixture's.
+      document.querySelectorAll('.track-instruments').forEach(box=>{
+        if(!box.getClientRects().length)return;
+        const values=[...box.querySelectorAll('.speed-instrument strong,.delta-instrument strong')].map(el=>({el,node:[...el.childNodes].find(node=>node.nodeType===Node.TEXT_NODE),empty:el.getAttribute('data-empty')}));
+        const original=values.map(({node})=>node.data);
+        values.forEach(({el,node},index)=>{el.removeAttribute('data-empty');node.data=['188.8','-88.888'][index];});
+        const [speed,delta]=values.map(({el})=>{const range=document.createRange();range.selectNodeContents(el);return range.getBoundingClientRect();});
+        const bounds=box.getBoundingClientRect(),panel=box.querySelector('.delta-instrument').getBoundingClientRect();
+        if(speed.right>panel.left&&speed.bottom>panel.top)failures.push(`speed ${speed.right} crosses delta ${panel.left}`);
+        if(delta.right>bounds.right+1)failures.push(`delta ${delta.right} leaves instruments ${bounds.right}`);
+        values.forEach(({el,node,empty},index)=>{node.data=original[index];if(empty!==null)el.setAttribute('data-empty',empty);});
+      });
+      const track=document.querySelector('.inspector>.track-section'),controls=document.querySelector('.inspector>.corner-controls');
+      if(track?.getClientRects().length&&controls?.getClientRects().length){const t=track.getBoundingClientRect(),c=controls.getBoundingClientRect();if(c.top<t.bottom&&c.bottom>t.top&&c.left<t.right&&c.right>t.left)failures.push('Boundary controls overlap track position');}
       return failures;
     }),{message:label,timeout:6000,intervals:[16,50,100]}).toEqual([]);
   };

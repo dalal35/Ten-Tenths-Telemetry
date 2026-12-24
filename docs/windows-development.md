@@ -9,7 +9,7 @@ git push origin main
 gh workflow run windows-dev.yml --ref main -f suite=runtime
 ```
 
-The skip marker prevents the unchanged production workflow's macOS push job.
+The skip marker prevents the release workflow's build on push to main.
 Manual dispatch still runs. Do not dispatch the production release workflow for
 Windows development and do not create release tags.
 

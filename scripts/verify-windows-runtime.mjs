@@ -22,6 +22,9 @@ try {
 let fixtures = root;
 for (let i = 0; i < 7; i++) fixtures = join(fixtures, 'Unicode 保存 café recording folder');
 mkdirSync(fixtures, {recursive:true});
+// A cold dependency cache compiles the whole debug graph here, llama.cpp included.
+// Allow for that separately so the generator itself keeps its short limit.
+execFileSync('cargo', ['build', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--example', 'generate_parity_fixtures'], {stdio:'inherit', timeout:900000});
 execFileSync('cargo', ['run', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--example', 'generate_parity_fixtures', '--', fixtures], {stdio:'inherit', timeout:300000});
 const videoPath = join(fixtures, 'onboard 走行 café.mp4');
 copyFileSync('src-tauri/tests/fixtures/windows/bframes.mp4', videoPath);
@@ -123,7 +126,8 @@ async function close() {
 }
 const invoke = (command, args = {}) => page.evaluate(({command,args}) => window.__TAURI_INTERNALS__.invoke(command,args), {command,args});
 const snapshot = () => invoke('library_snapshot');
-async function saved() {await expect(page.getByText('Saved on this computer', {exact:true})).toBeVisible();}
+// The status bar is always mounted but visually hidden in the current design.
+async function saved() {await expect(page.locator('.statusbar').getByText('Saved on this computer', {exact:true})).toBeAttached();}
 try {
   console.log('Disposable hosted WebView2: per-process debugging switch, stable loopback port', port);
   await launch();
@@ -159,7 +163,7 @@ try {
   assert(math.primary.series[0].values.length > 0 && math.primary.series[0].values.every(value => value === 10000));
   await page.getByRole('button',{name:'Advanced',exact:true}).click();
   await page.getByRole('tab',{name:'G-G Traction Circle',exact:true}).click();
-  await expect(page.locator('.analysis-surface canvas')).toBeVisible();
+  await expect(page.locator('.analysis-surface canvas:not(.analysis-cursor-layer)')).toBeVisible();
   await saved();
   let entry = (await snapshot()).entries.find(entry => entry.id === a.id);
   const info = await invoke('authorize_local_video',{path:videoPath});

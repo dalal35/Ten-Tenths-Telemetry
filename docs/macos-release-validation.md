@@ -1,5 +1,8 @@
 # macOS 0.1.3 release validation — October 18, 2026
 
+> This records 0.1.3 only. Later desktop builds download YouTube footage and play the
+> cached copy, so the embedded-player error 153 described below no longer applies.
+
 ## Consolidation and provenance
 
 Inspected local/remote branches, tags, stashes, worktrees, reflogs and unreachable objects before integration. `main` was an ancestor of the sole feature branch `fix/dedicated-advanced-workspace`; all 49 reachable historical commits and all reflog commit IDs were represented by that branch. There were no stashes, other worktrees or unreachable feature commits. The existing uncommitted session explorer/responsive work is included, along with every implemented feature on the feature branch. No history is rewritten.

@@ -68,8 +68,7 @@ Pull the complete handoff revision into your existing checkout, preserving
 any Windows-local changes. The handoff includes the application sources,
 `scripts/prepare-youtube-tools.mjs`, `scripts/prepare-coach-model.mjs` and the
 corresponding Cargo/Tauri changes; do not cherry-pick only the Codex documentation
-commit. See the [handoff verification](../windows-handoff.md) for checks and
-outstanding target-platform validation. The [environment audit](environment-audit.md)
+commit. The [environment audit](environment-audit.md)
 records the earlier, uncommitted snapshot.
 Open the repository root in Codex. Repository
 `AGENTS.md` and `.agents/skills/ttt-development/SKILL.md` arrive through Git;
