@@ -1,9 +1,7 @@
 {
   "schema": 1,
-  "releaseReady": false,
-  "unresolved": [
-    "Owner approval: the yt-dlp and Deno audit is complete; Yash has not approved publication yet."
-  ],
+  "releaseReady": true,
+  "unresolved": [],
   "verifiedSources": [
     "FFmpeg 9.0.2 source archive, detached signature, license and exact configure recipe",
     "yt-dlp 2026.10.26 executables: every bundled component identified from the shipped files; exact sources pinned in corresponding-sources.json",
