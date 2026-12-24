@@ -22,6 +22,10 @@ const youtubeRedistribution=JSON.parse(readFileSync('src-tauri/resources/youtube
 const youtubeToolchain=JSON.parse(readFileSync(`src-tauri/binaries/toolchain-${target}.json`,'utf8'));
 function find(root,predicate){return readdirSync(root,{withFileTypes:true}).flatMap(e=>{const p=join(root,e.name);return e.isDirectory()?find(p,predicate):predicate(p)?[p]:[];});}
 function only(paths,label){assert.equal(paths.length,1,`Expected exactly one ${label}`);return paths[0];}
+function inspectAppLicenses(directory){
+ const file=only(find(directory,path=>basename(path)==='APP_THIRD_PARTY_LICENSES.txt'),'app dependency licences');
+ assert.equal(sha256(readFileSync(file)),sha256(readFileSync('src-tauri/resources/APP_THIRD_PARTY_LICENSES.txt')),'Bundled app dependency licences differ');
+}
 async function inspectYoutubeResources(directory){
  const root=dirname(only(find(directory,path=>basename(path)==='YT_DLP_THIRD_PARTY_LICENSES.txt'),'YouTube dependency notices'));
  for(const file of ['manifest.json','NOTICE.md','YT_DLP_THIRD_PARTY_LICENSES.txt','YT_DLP_ADDITIONAL_LICENSES.txt','GPL-3.0.txt','DENO_THIRD_PARTY_LICENSES.txt','SOURCES.md','corresponding-sources.json','DENO_LICENSE.md','FFMPEG_COPYING.LGPLv2.1','FFMPEG_SOURCE.md','redistribution.json','deno-entitlements.plist','yt-dlp-entitlements.plist']){
@@ -43,6 +47,7 @@ if(platform==='macos'){
   assert.equal(sha256(readFileSync(only(find(join(app,'Contents/Resources'),p=>basename(p)==='THIRD_PARTY_NOTICES.md'),'bundled notices'))),sha256(notices));
   execFileSync('codesign',['--verify','--deep','--strict',app],{stdio:'inherit'});
   smokeTools(join(app,'Contents/MacOS'),target,true);
+  inspectAppLicenses(join(app,'Contents/Resources'));
   await inspectYoutubeResources(join(app,'Contents/Resources'));
   assert.match(execFileSync('codesign',['--display','--entitlements','-',join(app,'Contents/MacOS/deno')],{encoding:'utf8'}),/com\.apple\.security\.cs\.allow-jit/,'Deno lost its JIT entitlement');
   copyFileSync(dmg,join(output,names[0]));
@@ -68,6 +73,7 @@ if(platform==='macos'){
   const bundledNotice=only(find(inspection,p=>basename(p)==='THIRD_PARTY_NOTICES.md'),'installer notices');
   assert.equal(sha256(readFileSync(bundledNotice)),sha256(notices),'Installer notice differs');
   smokeTools(dirname(embedded),target,true);
+  inspectAppLicenses(inspection);
   await inspectYoutubeResources(inspection);
  }finally{rmSync(inspection,{recursive:true,force:true});}
  copyFileSync(installer,join(output,names[0]));

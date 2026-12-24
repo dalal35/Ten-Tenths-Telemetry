@@ -1,0 +1,25 @@
+{
+ "crateLicenses": {
+  "alloc-stdlib@0.3.0": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE",
+  "binrw@0.14.2": "https://raw.githubusercontent.com/jam1garner/binrw/585d48134e7b71be74d8b81b54cdbd07f6f1a1c4/LICENSE",
+  "block2@0.6.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "dispatch2@0.3.1": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "libxrk@0.1.0": "https://raw.githubusercontent.com/m3rlin45/libxrk/4e44d38debc9445b8e5446c9b7a241f5730ac920/LICENSE",
+  "llama-cpp-2@0.1.160": "repository:src-tauri/resources/coach/LLAMA_CPP_RS_LICENSE",
+  "objc2-app-kit@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-core-foundation@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-core-graphics@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-encode@4.1.0": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-exception-helper@0.1.1": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-foundation@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-io-surface@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-osa-kit@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-quartz-core@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-web-kit@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2@0.6.5": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "selectors@0.38.0": "https://raw.githubusercontent.com/servo/rust-cssparser/caa4d97c8bdc7b18974e8f389269d28bf1f74563/LICENSE",
+  "webview2-com-macros@0.8.1": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+  "webview2-com-sys@0.39.1": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+  "webview2-com@0.39.1": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE"
+ }
+}
