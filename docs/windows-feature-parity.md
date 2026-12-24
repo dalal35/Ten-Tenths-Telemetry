@@ -85,9 +85,9 @@ acceptance machine.
 - Windows signing remains absent. Video workspace paths retain the existing
   2048-character bound and whole-workspace size limits; long-path coverage does
   not claim support for every possible 32K Windows path.
-- Packaged YouTube availability remains unverified; macOS's documented error
-  153 remains. Downloading and automatic visual synchronization were never
-  implemented in the reference and are not claimed as Windows features.
+- Automatic visual synchronization is not claimed as a Windows feature. Desktop
+  builds after 0.1.3 download YouTube footage and play the cached copy instead of
+  embedding YouTube's player, so the error 153 reported for 0.1.3 no longer applies.
 
 The Windows beta distribution is documented in the
 [release notes](release-notes-0.1.3-windows-beta.1.md), including full validation

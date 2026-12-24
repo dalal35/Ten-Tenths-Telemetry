@@ -110,8 +110,8 @@ Hosted native decoding and disposable installer tests **do not establish**:
   or long-clip cancellation latency.
 
 The hosted update check is same-version, and it never launches the GUI. The
-existing native YouTube playback error 153 remains documented in README/PROGRESS;
-use local footage. Windows N requires Media Feature Pack before launch. Windows
+YouTube playback error 153 seen in 0.1.3 came from embedding YouTube's player;
+later desktop builds play a downloaded copy instead. Windows N requires Media Feature Pack before launch. Windows
 installers are unsigned; macOS uses an ad-hoc signature and is not notarized.
 These are documented beta limitations, not claims of physical-device acceptance.
 
