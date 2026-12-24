@@ -30,13 +30,15 @@
 .app.premium [data-workspace=telemetry] .plots .plot-legend {font-size:13px;gap:30px}
 .app.premium [data-workspace=telemetry] .inspector {position:relative;display:block;align-self:start;width:auto;min-width:0;margin-top:-94px;padding:17px 15px 14px;border:1px solid var(--border);border-radius:var(--radius-floating);background:var(--glass-panel);box-shadow:var(--glass-edge),var(--glass-shadow);max-height:calc(100vh - 180px);overflow:auto}
 .app.premium [data-workspace=telemetry] .track-section>.section-heading {display:none}
-.app.premium [data-workspace=telemetry] .track-instruments {padding:5px 10px 18px;gap:16px;grid-template-columns:1fr 1fr;align-items:start}
+/* Readings scale with the panel, so a three-digit speed never reaches the delta. */
+.app.premium [data-workspace=telemetry] .track-section {container-type:inline-size}
+.app.premium [data-workspace=telemetry] .track-instruments {padding:5px 10px 18px;gap:12px;grid-template-columns:1fr 1fr;align-items:start}
 .app.premium [data-workspace=telemetry] .track-instruments span {font-size:13px;line-height:18px;color:var(--muted);white-space:nowrap}
-.app.premium [data-workspace=telemetry] .speed-instrument strong {font:450 38px/1.15 var(--font-sans);letter-spacing:-1px}
-.app.premium [data-workspace=telemetry] .speed-instrument strong small {font-size:16px;color:var(--ink)}
-.app.premium [data-workspace=telemetry] .delta-instrument {padding-left:16px;gap:4px}
-.app.premium [data-workspace=telemetry] .delta-instrument strong {font:500 29px/1.15 var(--font-sans);letter-spacing:-.5px}
-.app.premium [data-workspace=telemetry] .delta-instrument strong small {font-size:16px}
+.app.premium [data-workspace=telemetry] .speed-instrument strong {font:450 clamp(28px,11.2cqi,38px)/1.15 var(--font-sans);letter-spacing:-1px}
+.app.premium [data-workspace=telemetry] .speed-instrument strong small {font-size:clamp(12px,4.8cqi,16px);color:var(--ink)}
+.app.premium [data-workspace=telemetry] .delta-instrument {padding-left:12px;gap:4px}
+.app.premium [data-workspace=telemetry] .delta-instrument strong {font:500 clamp(20px,8.6cqi,29px)/1.15 var(--font-sans);letter-spacing:-.5px}
+.app.premium [data-workspace=telemetry] .delta-instrument strong small {font-size:clamp(12px,4.8cqi,16px)}
 .app.premium [data-workspace=telemetry] .delta-instrument>span:last-child {display:none}
 .app.premium [data-workspace=telemetry] .track-map-frame {border-radius:var(--radius-floating) 19px 0 0;background:var(--glass-raised);border:1px solid var(--border);border-bottom:0;box-shadow:var(--glass-edge)}
 .app.premium [data-workspace=telemetry] .track {height:clamp(120px,calc(100vh - 650px),206px);max-height:none;padding:12px 30px 0;overflow:visible}
