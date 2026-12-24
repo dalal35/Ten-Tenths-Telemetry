@@ -123,7 +123,8 @@ async function close() {
 }
 const invoke = (command, args = {}) => page.evaluate(({command,args}) => window.__TAURI_INTERNALS__.invoke(command,args), {command,args});
 const snapshot = () => invoke('library_snapshot');
-async function saved() {await expect(page.getByText('Saved on this computer', {exact:true})).toBeVisible();}
+// The status bar is always mounted but visually hidden in the current design.
+async function saved() {await expect(page.locator('.statusbar').getByText('Saved on this computer', {exact:true})).toBeAttached();}
 try {
   console.log('Disposable hosted WebView2: per-process debugging switch, stable loopback port', port);
   await launch();
@@ -159,7 +160,7 @@ try {
   assert(math.primary.series[0].values.length > 0 && math.primary.series[0].values.every(value => value === 10000));
   await page.getByRole('button',{name:'Advanced',exact:true}).click();
   await page.getByRole('tab',{name:'G-G Traction Circle',exact:true}).click();
-  await expect(page.locator('.analysis-surface canvas')).toBeVisible();
+  await expect(page.locator('.analysis-surface canvas:not(.analysis-cursor-layer)')).toBeVisible();
   await saved();
   let entry = (await snapshot()).entries.find(entry => entry.id === a.id);
   const info = await invoke('authorize_local_video',{path:videoPath});
