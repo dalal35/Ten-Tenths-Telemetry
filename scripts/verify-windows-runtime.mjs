@@ -22,6 +22,9 @@ try {
 let fixtures = root;
 for (let i = 0; i < 7; i++) fixtures = join(fixtures, 'Unicode 保存 café recording folder');
 mkdirSync(fixtures, {recursive:true});
+// A cold dependency cache compiles the whole debug graph here, llama.cpp included.
+// Allow for that separately so the generator itself keeps its short limit.
+execFileSync('cargo', ['build', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--example', 'generate_parity_fixtures'], {stdio:'inherit', timeout:900000});
 execFileSync('cargo', ['run', '--locked', '--manifest-path', 'src-tauri/Cargo.toml', '--example', 'generate_parity_fixtures', '--', fixtures], {stdio:'inherit', timeout:300000});
 const videoPath = join(fixtures, 'onboard 走行 café.mp4');
 copyFileSync('src-tauri/tests/fixtures/windows/bframes.mp4', videoPath);
