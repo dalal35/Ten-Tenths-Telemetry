@@ -44,6 +44,9 @@ src-tauri/resources/coach/*.gguf
 src-tauri/binaries/
 src-tauri/resources/youtube/sources/
 
+# CodeGraph index, built per machine with `codegraph init`
+.codegraph/
+
 # Browser demo / Pages build
 
 # Local browser-automation output.

@@ -3,7 +3,7 @@ name: ttt-development
 description: Use when developing, debugging, testing or building Ten Tenths Telemetry desktop code, especially across Windows and macOS. Excludes unrelated personal Codex setup and document creation.
 ---
 
-Read the repository root `AGENTS.md` for architecture, invariants and commands.
+Read the repository root `AGENTS.md` for invariants, conventions and commands.
 For machine setup, use `docs/codex/windows-setup.md`. Resolve these paths from
 the repository root, not the skill directory.
 
