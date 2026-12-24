@@ -96,4 +96,4 @@ Found a bug or have an idea? [Open an issue](https://github.com/dalal35/Ten-Tent
 
 ## License
 
-The source is published for viewing only. See [LICENSE](LICENSE). Bundled components keep their own terms, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+Ten Tenths Telemetry is released under the [MIT License](LICENSE). Bundled components keep their own terms, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
