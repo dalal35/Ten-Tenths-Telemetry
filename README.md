@@ -22,8 +22,7 @@
   <a href="#download">Download</a> ·
   <a href="#what-it-does">Features</a> ·
   <a href="#getting-started">Getting started</a> ·
-  <a href="#build-from-source">Build from source</a> ·
-  <a href="#documentation">Docs</a>
+  <a href="#your-data">Your data</a>
 </p>
 
 <picture>
@@ -31,9 +30,11 @@
   <img src="docs/readme/telemetry-light.webp" alt="Telemetry workspace comparing two laps: speed, RPM and throttle traces share a cursor with the track map, next to a list of time gained or lost in each section." />
 </picture>
 
-<sub>The interface on <code>main</code>, showing generated sample data. The current downloads have an earlier design.</sub>
+<sub>Shown with generated sample data.</sub>
 
 ## What it does
+
+Ten Tenths reads the recordings your AiM logger makes and shows you where one lap gains or loses time against another.
 
 **Telemetry.** Overlay two laps by distance or time. Moving the cursor updates every trace, the track map and the running time delta together. Laps are aligned by GPS position, then split into corners and straights so you can see which ones cost you time. You can adjust the section boundaries yourself.
 
@@ -46,25 +47,9 @@
 
 **Video.** Attach an MP4 or MOV, or download your onboard from YouTube. Pause as you cross the start/finish line, press **Sync Here**, and the footage follows the telemetry cursor. Edited footage works too: each cut gets its own alignment.
 
-**AI Driving Coach.** Reviews your fastest valid lap and suggests up to three things to try, with the measurements behind each one. The time estimates are calculated from your telemetry. An optional bundled language model, Gemma 3 1B, chooses and orders the explanations. It never writes the numbers, and it runs entirely on your computer.
+**AI Driving Coach.** Reviews your fastest valid lap and suggests up to three things to try, with the measurements behind each one. Every time estimate is calculated from your telemetry, and the coach runs entirely on your computer.
 
 **Session library.** Sort and group recordings, and combine several into one session without changing the originals. Lap selections, zoom, channels and video sync are saved for next time.
-
-### What's in the download, and what's coming
-
-`main` is ahead of the latest release. This table shows what you get today.
-
-| Feature | v0.1.3 downloads | `main` |
-| :--- | :---: | :---: |
-| Lap comparison, track map and section analysis | ✓ | ✓ |
-| Advanced analysis and math channels | ✓ | ✓ |
-| Local video with manual sync | ✓ | ✓ |
-| Session library and merging | ✓ | ✓ |
-| AI Driving Coach | | ✓ |
-| YouTube downloads | | ✓ |
-| Automatic session names | | ✓ |
-| In-app updates | | ✓ |
-| Redesigned interface | | ✓ |
 
 ## Download
 
@@ -73,33 +58,25 @@
 | macOS 13 or later, Apple Silicon | v0.1.3 | [Download DMG](https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg) |
 | Windows 10 or 11, x64 | v0.1.3 beta 1 | [Download installer](https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3-windows-beta.1/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe) |
 
-Checksums and release notes are on the [releases page](https://github.com/dalal35/Ten-Tenths-Telemetry/releases). Intel Macs, 32-bit Windows and Windows on ARM aren't supported.
+Checksums and release notes are on the [releases page](https://github.com/dalal35/Ten-Tenths-Telemetry/releases). The AI Driving Coach, YouTube downloads and the interface shown here arrive with the next release.
 
-Neither build is signed with a paid developer certificate, so your system will warn you the first time you open it. Only continue if you downloaded it from this repository.
+The first time you open the app, your system will ask you to confirm it:
 
 <details>
 <summary><b>Installing on macOS</b></summary>
 
 1. Open the DMG and drag **Ten Tenths Telemetry** into **Applications**.
-2. Open the app. macOS will block it.
-3. Go to **System Settings → Privacy & Security**, choose **Open Anyway**, and confirm.
-
-Upgrading from Apex Telemetry, the app's old name? Quit it and move the old app to the Trash first. Your library carries over.
+2. Open the app once, then go to **System Settings → Privacy & Security**, choose **Open Anyway**, and confirm.
 
 </details>
 
 <details>
 <summary><b>Installing on Windows</b></summary>
 
-1. Run the installer. If SmartScreen appears, choose **More info → Run anyway**.
-2. If WebView2 is missing, the installer downloads it, which needs an internet connection.
-3. On Windows N editions, install Microsoft's [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-10-11-n-february-2023) before you open the app.
-
-The Windows version passes automated tests but hasn't been fully tested on a physical PC. See the [validation notes](docs/windows-validation.md).
+1. On Windows N editions, install Microsoft's [Media Feature Pack](https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-10-11-n-february-2023) first.
+2. Run the installer while you're online, so it can add WebView2 if your PC needs it. If SmartScreen appears, choose **More info → Run anyway**.
 
 </details>
-
-v0.1.3 can't update itself, so you'll need to install the next version by hand.
 
 ## Getting started
 
@@ -111,86 +88,12 @@ Keep your original files where they are, because the app reads them in place. If
 
 ## Your data
 
-There's no account, and your recordings are never uploaded. These are the only times the app goes online:
+There's no account, and your recordings are never uploaded. The app only goes online for YouTube videos and to check for updates.
 
-- **YouTube:** in the current downloads, when you play a YouTube video. On `main`, when you download one.
-- **Updates (on `main`):** when the app opens, it asks GitHub whether there's a new version.
+## Feedback
 
-Library and workspace settings are stored in:
+Found a bug or have an idea? [Open an issue](https://github.com/dalal35/Ten-Tenths-Telemetry/issues) with your operating system and app version. Issues are public, so don't attach a recording you want to keep private.
 
-- **macOS:** `~/Library/Application Support/com.dalal35.apextelemetry/`
-- **Windows:** `%APPDATA%\com.dalal35.apextelemetry\`
+## License
 
-## Known limits
-
-- Only AiM `.xrk` files can be imported.
-- Speed is always shown in mph.
-- Video is synced by hand. Automatic sync is an experiment on the `feature/auto-video-sync` branch.
-- Video formats depend on the codecs your system has.
-- In v0.1.3 for macOS, YouTube videos fail with error 153. Use a local file instead.
-- Without usable GPS, the time delta is labeled as estimated or left out.
-- The coach's suggestions are ideas to test, not proof of what cost you time. It doesn't work on merged sessions yet.
-
-## Build from source
-
-You need Node 22, stable Rust, Python 3, CMake and a C/C++ compiler, plus:
-
-- **macOS:** an Apple Silicon Mac with the Xcode Command Line Tools (`xcode-select --install`).
-- **Windows:** Visual Studio C++ Build Tools with a Windows SDK, LLVM/libclang, WebView2 and MSYS2. Follow the [Windows setup guide](docs/codex/windows-setup.md), because the next step has to run in an MSYS2 shell.
-
-```sh
-npm ci
-npm run prepare:youtube   # downloads yt-dlp and Deno, builds FFmpeg
-npm run tauri dev
-```
-
-The coach still gives calculated suggestions without its language model. To include the model, which packaging requires, download it once (about 806 MB):
-
-```sh
-node scripts/prepare-coach-model.mjs --download
-```
-
-Then build an installer on the system it's for:
-
-```sh
-npm run build:mac       # .app and .dmg
-npm run build:windows   # .exe installer
-```
-
-### Tests
-
-```sh
-npm test                # frontend
-npm run test:release    # release and branding rules
-cargo test --locked --manifest-path src-tauri/Cargo.toml --lib --test persistence --test video --test video_analysis --test feature_parity
-```
-
-Browser tests such as `npm run test:workflow` and `npm run test:video` need `npx playwright install chromium` first. Some other suites need private recordings that aren't in the repository. [AGENTS.md](AGENTS.md) lists them all and explains how the code is organized.
-
-## How it works
-
-```mermaid
-flowchart LR
-  xrk[XRK recording] --> rust[Rust: decode, align, calculate]
-  rust --> ui[React and uPlot: charts and track map]
-  rust --> coach[Coach: findings and time estimates]
-  coach --> ui
-  coach <-.-> gemma[Local Gemma model, optional]
-  video[Onboard video] --> ui
-```
-
-The app is built with [Tauri 2](https://v2.tauri.app/). Rust reads recordings through [libxrk](https://github.com/m3rlin45/libxrk) and does all the calculations. React and TypeScript handle the interface. When data is missing or uncertain, the app says so instead of filling the gap.
-
-## Documentation
-
-- **Coach:** [how it runs offline](docs/offline-coach-runtime.md), [time estimates](docs/coach-time-estimates.md), [lap physics](docs/full-lap-physics.md)
-- **Video:** [bundled YouTube tools](docs/youtube-toolchain.md)
-- **Windows:** [setup](docs/codex/windows-setup.md), [development](docs/windows-development.md), [feature parity](docs/windows-feature-parity.md)
-- **Releases:** [checklist](docs/release-preflight.md), [macOS validation](docs/macos-release-validation.md), [Windows validation](docs/windows-validation.md)
-- **Design:** [brand assets](docs/branding/README.md)
-
-Found a bug? [Open an issue](https://github.com/dalal35/Ten-Tenths-Telemetry/issues) with your operating system and app version. Issues are public, so don't attach a recording you want to keep private.
-
-## Licenses
-
-This project doesn't have a license of its own yet. The bundled components, including Gemma, yt-dlp, Deno and FFmpeg, keep their own terms, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+The source is published for viewing only. See [LICENSE](LICENSE). Bundled components keep their own terms, listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
