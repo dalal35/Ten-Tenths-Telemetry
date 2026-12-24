@@ -78,25 +78,36 @@ Update tools through reviewed manifest changes and tested application releases.
 Do not run yt-dlp `-U` or Deno `upgrade` in an installed bundle. Upstream changes
 can break extraction; diagnostics should include the recorded tool versions.
 
-## Redistribution status
+## Redistribution
 
-FFmpeg's exact authenticated source archive, LGPL license and build recipe ship
-with the app. Top-level pinned yt-dlp and Deno source archives and license files
-also ship. However, the official yt-dlp one-file releases do not supply a
-complete, audited source closure for their bundled platform-specific components;
-their source tarball omits the standalone build and dependency source closure.
-The upstream aggregate notice includes GPL/LGPL dependencies such as mutagen and
-Readline in addition to permissive components. Deno's full bundled-component
-notice inventory also remains to be assembled and audited.
+The app runs these tools as separate programs, so their licenses do not reach the
+app's own MIT-licensed code. Distributing them still carries obligations:
 
-`redistribution.json` names these unresolved items. Both the actual publisher CLI
-and its workflow check `scripts/check-youtube-redistribution.mjs`, which refuses
-publication until that record is complete. Local builds, validation jobs and
-artifact inspection remain available. No source-offer promise is created, and a
-link to upstream is not treated as fulfilment. No publication is authorized by
-the implementation task.
+| Tool | Obligation | How it is met |
+| --- | --- | --- |
+| yt-dlp executable | GPL-3.0-or-later as a whole, because it includes mutagen (GPL-2.0-or-later) next to Apache-2.0 libraries | Complete source published beside the installers |
+| Deno executable | V8 includes glibc's sine and cosine routines (LGPL-2.1-or-later); four crates are MPL-2.0 | Notices installed with the app; complete source published beside the installers |
+| FFmpeg, FFprobe | LGPL-2.1-or-later | Source, license and build recipe installed with the app |
 
-Next distribution work: obtain the exact corresponding source/build inputs for
-the pinned official standalone packages (including their bundled libraries),
-assemble matching license notices, include those materials with the distribution,
-audit them, and update the redistribution record in a reviewed change.
+`corresponding-sources.json` pins the source of every component found in the shipped
+yt-dlp executables. The Windows and macOS files were built with different library
+versions, so both sets are listed. `scripts/assemble-third-party-sources.mjs` verifies
+those archives plus every crate in Deno's `Cargo.lock`, and packs them into one tar of
+about 600 MB. The publish job uploads it with the installers, and
+`publish-release.mjs` stops if it is missing. Keep it available for as long as the
+release's installers are.
+
+`redistribution.json` is the final gate: `check-youtube-redistribution.mjs` refuses
+publication until `releaseReady` is true, which is the owner's decision.
+
+### When a pinned version changes
+
+1. **Deno**: review `scripts/deno-notice-sources.json`, then run
+   `node scripts/generate-deno-notices.mjs <extracted deno_src>` and review the diff.
+2. **yt-dlp**: list the new executables' contents with PyInstaller's
+   `pyi-archive_viewer`, compare library versions against the release tag's
+   `bundle/requirements/`, CPython's `PCbuild/get_externals.bat` (Windows) and
+   `Mac/BuildScript/build-installer.py` (macOS), and curl-impersonate's
+   `CMakeLists.txt`. Then update `corresponding-sources.json` and both license files.
+3. Update the versions in `NOTICE.md` and `SOURCES.md`, set `releaseReady` to false, and
+   have the result reviewed before setting it back.

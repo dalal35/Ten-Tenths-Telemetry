@@ -26,6 +26,7 @@ successful selected-platform jobs from that tag's workflow run. The default rele
   names, nonempty sizes and SHA-256. Never mix artifacts from different runs.
 - [ ] Push a new version tag only after validation. Require all selected tagged platform
   jobs to pass again before the publisher can run.
+- [ ] Verify the draft has the `_third-party-sources.tar`, and keep it for as long as the installers are offered.
 - [ ] Verify the draft has the Windows `.exe` plus `SHA256SUMS` and `latest.json` (and the macOS `.dmg` and app
   archive only for macOS or all-platform releases, with no `.exe` for macOS-only); verify uploaded names/sizes before publishing.
 - [ ] After publication, download assets without authentication and compare their

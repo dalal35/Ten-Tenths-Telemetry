@@ -1,10 +1,11 @@
 // Invoked only by the tag-gated publisher after all selected native builds succeed.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFileSync,statSync,writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,statSync,writeFileSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {verifyArtifacts,writeChecksums,releasePlatforms} from './verify-release-artifacts.mjs';
+import {verifyArtifacts,writeChecksums,releasePlatforms,sha256} from './verify-release-artifacts.mjs';
+import {sourceArchiveName} from './assemble-third-party-sources.mjs';
 import {verifyVersion} from './verify-release-version.mjs';
 import {assertYoutubeRedistribution} from './check-youtube-redistribution.mjs';
 import {buildUpdaterManifest,configuredPublicKey,tauriSigner} from './updater-manifest.mjs';
@@ -15,15 +16,19 @@ export function publishRelease(root,version,env=process.env,run=args=>execFileSy
  assert.match(env.GITHUB_SHA??'',/^[a-f0-9]{40}$/,'Missing workflow revision');
  assert(env.GITHUB_RUN_ID,'Missing workflow run');
  const platforms=releasePlatforms(env.RELEASE_PLATFORMS);
- const files=verifyArtifacts(root,version,{revision:env.GITHUB_SHA,runId:env.GITHUB_RUN_ID,platforms});
+ const installers=verifyArtifacts(root,version,{revision:env.GITHUB_SHA,runId:env.GITHUB_RUN_ID,platforms}),files=[...installers];
+ // The GPL and LGPL tools in the installers may only be offered together with their source.
+ const sources=join(root,sourceArchiveName(version));
+ assert(existsSync(sources)&&statSync(sources).size>0,'Missing third-party source archive; run assemble-third-party-sources.mjs');
+ files.push({path:sources,name:sourceArchiveName(version),size:statSync(sources).size,sha256:sha256(readFileSync(sources))});
  const checksum=writeChecksums(root,files),notes=join(root,'release-notes.md');
  const sourceNotes=readFileSync(env.RELEASE_NOTES_FILE??resolve(`docs/release-notes-${version}.md`),'utf8');
  assert(sourceNotes.trim().length>0,'Release notes must not be empty');
- writeFileSync(notes,`${sourceNotes.trim()}\n\nBuild revision: ${env.GITHUB_SHA}\nWorkflow run: ${env.GITHUB_RUN_ID}\n`);
+ writeFileSync(notes,`${sourceNotes.trim()}\n\nSource code for the bundled yt-dlp (GPL-3.0-or-later) and Deno (includes LGPL-2.1-or-later code): ${sourceArchiveName(version)}\n\nBuild revision: ${env.GITHUB_SHA}\nWorkflow run: ${env.GITHUB_RUN_ID}\n`);
  const tag=env.GITHUB_REF_NAME,repo=['--repo',env.GITHUB_REPOSITORY];
  // Signing happens before any remote operation, so a bad key can never leave a partial release.
  const latest=join(root,'latest.json');
- writeFileSync(latest,JSON.stringify(buildUpdaterManifest({files,platforms,version,repository:env.GITHUB_REPOSITORY,tag,notes:sourceNotes.trim(),sign:updater.sign??tauriSigner(env),publicKey:updater.publicKey??configuredPublicKey()}),null,2)+'\n');
+ writeFileSync(latest,JSON.stringify(buildUpdaterManifest({files:installers,platforms,version,repository:env.GITHUB_REPOSITORY,tag,notes:sourceNotes.trim(),sign:updater.sign??tauriSigner(env),publicKey:updater.publicKey??configuredPublicKey()}),null,2)+'\n');
  // Existing releases (including stale drafts) fail safely; never clobber assets.
  run(['release','create',tag,'--draft','--verify-tag','--title',`Ten Tenths Telemetry v${version}`,'--notes-file',notes,...repo]);
  const upload=[...files.map(f=>f.path),checksum,latest];

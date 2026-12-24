@@ -24,7 +24,7 @@ function find(root,predicate){return readdirSync(root,{withFileTypes:true}).flat
 function only(paths,label){assert.equal(paths.length,1,`Expected exactly one ${label}`);return paths[0];}
 async function inspectYoutubeResources(directory){
  const root=dirname(only(find(directory,path=>basename(path)==='YT_DLP_THIRD_PARTY_LICENSES.txt'),'YouTube dependency notices'));
- for(const file of ['manifest.json','NOTICE.md','YT_DLP_THIRD_PARTY_LICENSES.txt','DENO_LICENSE.md','FFMPEG_COPYING.LGPLv2.1','FFMPEG_SOURCE.md','redistribution.json','deno-entitlements.plist','yt-dlp-entitlements.plist']){
+ for(const file of ['manifest.json','NOTICE.md','YT_DLP_THIRD_PARTY_LICENSES.txt','YT_DLP_ADDITIONAL_LICENSES.txt','GPL-3.0.txt','DENO_THIRD_PARTY_LICENSES.txt','SOURCES.md','corresponding-sources.json','DENO_LICENSE.md','FFMPEG_COPYING.LGPLv2.1','FFMPEG_SOURCE.md','redistribution.json','deno-entitlements.plist','yt-dlp-entitlements.plist']){
   assert.equal(sha256(readFileSync(join(root,file))),sha256(readFileSync(join('src-tauri/resources/youtube',file))),`Wrong bundled YouTube resource: ${file}`);
  }
  for(const source of youtubeManifest.sourceArchives)await verifyFile(join(root,'sources',source.file),source);
