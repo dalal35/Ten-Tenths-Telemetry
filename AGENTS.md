@@ -2,8 +2,9 @@
 
 Read the current code and `git status --short` before editing. Preserve unrelated
 work, including untracked files. This guide describes the current source, which
-may be ahead of published releases. Start setup with
-[docs/codex/windows-setup.md](docs/codex/windows-setup.md).
+may be ahead of published releases. For Windows machine setup, use sections 1 and
+2 of [docs/codex/windows-setup.md](docs/codex/windows-setup.md); the rest is a
+historical Codex handoff.
 
 ## Working rules
 
@@ -75,6 +76,9 @@ npm run test:sidebar
 npm run test:workflow
 npm run test:canvas
 npm run test:video
+npm run test:cascade       # workspace switching
+npm run test:motion        # samples frames; run it alone
+npm run test:update-prompt
 ```
 
 Choose affected browser suites, rather than running all for every edit. Browser
