@@ -29,7 +29,7 @@ else:   # YouTube may refuse datacentre addresses; still exercise cached playbac
 (cache/'settings.json').unlink(missing_ok=True)
 print('PLAYBACK SOURCE:', 'real YouTube download' if real else 'synthetic clip')
 Path('/tmp/ttt-fixtures').mkdir(exist_ok=True)
-for f in here.glob('*.xrk'): shutil.copy(f,'/tmp/ttt-fixtures')
+shutil.copy(here/'synthetic-a.bin','/tmp/ttt-fixtures/synthetic-a.xrk')
 data.mkdir(parents=True); lib=json.loads((here/'library.json').read_text()); en=lib['entries'][0]
 lap=json.loads((here/'lap.json').read_text())
 en['workspace']=dict(contentVersion=en['contentVersion'],primary=lap['id'],comparison=None,channels=[],axis='distance',layout='comfortable',zoom=None,view='video',
