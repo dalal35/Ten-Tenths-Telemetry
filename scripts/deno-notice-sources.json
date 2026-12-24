@@ -1,0 +1,237 @@
+{
+ "denoVersion": "2.9.8",
+ "components": [
+  {
+   "name": "V8 15.0.245 JavaScript engine (rusty_v8 150.4.0)",
+   "license": "BSD-3-Clause",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/LICENSE",
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/LICENSE.v8",
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/LICENSE.strongtalk",
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/LICENSE.fdlibm"
+   ]
+  },
+  {
+   "name": "glibc sine/cosine routines compiled into V8 (third_party/glibc)",
+   "license": "LGPL-2.1-or-later",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/glibc/LICENSE"
+   ]
+  },
+  {
+   "name": "V8 inspector protocol",
+   "license": "BSD-3-Clause",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/inspector_protocol/LICENSE"
+   ]
+  },
+  {
+   "name": "SipHash (V8)",
+   "license": "CC0-1.0 / Apache-2.0",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/siphash/LICENSE"
+   ]
+  },
+  {
+   "name": "rapidhash (V8)",
+   "license": "BSD-2-Clause",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/rapidhash-v8/LICENSE"
+   ]
+  },
+  {
+   "name": "UTF-8 decoder (V8)",
+   "license": "MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/utf8-decoder/LICENSE"
+   ]
+  },
+  {
+   "name": "WebAssembly C API (V8)",
+   "license": "Apache-2.0",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/wasm-api/LICENSE"
+   ]
+  },
+  {
+   "name": "V8 builtins and codegen derived from CPython and others",
+   "license": "PSF-2.0 / MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/v8/builtins/LICENSE",
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/v8/codegen/LICENSE"
+   ]
+  },
+  {
+   "name": "Valgrind client header (V8)",
+   "license": "BSD-style",
+   "urls": [
+    "https://raw.githubusercontent.com/denoland/v8/ac1e23989121713ca642f6650b34deff7b686896/third_party/valgrind/LICENSE"
+   ]
+  },
+  {
+   "name": "ICU",
+   "license": "Unicode-3.0 and others",
+   "urls": [
+    "https://raw.githubusercontent.com/unicode-org/icu/37111b824325da8a7d0500c7073372d2d65c0334/LICENSE"
+   ]
+  },
+  {
+   "name": "Abseil",
+   "license": "Apache-2.0",
+   "urls": [
+    "https://raw.githubusercontent.com/abseil/abseil-cpp/690f0f475e714f63cdf88a800e8c715a8080f30d/LICENSE"
+   ]
+  },
+  {
+   "name": "Dragonbox",
+   "license": "Apache-2.0 WITH LLVM-exception OR BSL-1.0",
+   "urls": [
+    "https://raw.githubusercontent.com/jk-jeon/dragonbox/beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44/LICENSE-Boost"
+   ]
+  },
+  {
+   "name": "fast_float",
+   "license": "MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/fastfloat/fast_float/59cafef0c72a1d341484d89675eb97ef39efb370/LICENSE-MIT"
+   ]
+  },
+  {
+   "name": "FP16",
+   "license": "MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/Maratyszcza/FP16/782eea126dc5c755827be751a099eb01826175cf/LICENSE"
+   ]
+  },
+  {
+   "name": "Highway",
+   "license": "Apache-2.0 / BSD-3-Clause",
+   "urls": [
+    "https://raw.githubusercontent.com/google/highway/fd647c28e405dc590de3761544da11520ed0861e/LICENSE"
+   ]
+  },
+  {
+   "name": "simdutf",
+   "license": "MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/simdutf/simdutf/4cbcc805536102caf33745a581835f115a16cd90/LICENSE-MIT"
+   ]
+  },
+  {
+   "name": "PartitionAlloc (Chromium)",
+   "license": "BSD-3-Clause",
+   "urls": [
+    "https://raw.githubusercontent.com/chromium/chromium/140.0.7339.0/LICENSE"
+   ]
+  },
+  {
+   "name": "libc++, libc++abi, libunwind and LLVM libc",
+   "license": "Apache-2.0 WITH LLVM-exception",
+   "urls": [
+    "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-21.1.0/libcxx/LICENSE.TXT"
+   ]
+  },
+  {
+   "name": "Rust standard library 1.95.0",
+   "license": "MIT OR Apache-2.0",
+   "urls": [
+    "https://raw.githubusercontent.com/rust-lang/rust/1.95.0/LICENSE-MIT"
+   ]
+  },
+  {
+   "name": "Node.js (JavaScript embedded in ext/node), including its bundled third-party notices",
+   "license": "MIT and others",
+   "urls": [
+    "https://raw.githubusercontent.com/nodejs/node/2315006bd65ce19a776c8076698a03320358e076/LICENSE"
+   ]
+  },
+  {
+   "name": "TypeScript compiler (embedded)",
+   "license": "Apache-2.0",
+   "urls": [
+    "https://raw.githubusercontent.com/microsoft/TypeScript/89f33179f4362995cc4a9d523e49493f52127b31/LICENSE.txt"
+   ]
+  },
+  {
+   "name": "Node.js type definitions (DefinitelyTyped, embedded)",
+   "license": "MIT",
+   "urls": [
+    "deno-source:cli/tsc/dts/node/LICENSE"
+   ]
+  },
+  {
+   "name": "undici (embedded)",
+   "license": "MIT",
+   "urls": [
+    "deno-source:cli/tsc/dts/node/undici/LICENSE"
+   ]
+  },
+  {
+   "name": "minimatch 10.2.5 (embedded)",
+   "license": "BlueOak-1.0.0",
+   "urls": [
+    "https://raw.githubusercontent.com/isaacs/minimatch/74ddc8b85b2754942374991b98eb680bd1ba66cd/LICENSE.md"
+   ]
+  },
+  {
+   "name": "balanced-match 4.0.4 (embedded)",
+   "license": "MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/juliangruber/balanced-match/20f5d38b04cfb8903daf90764b662bce55955065/LICENSE.md"
+   ]
+  },
+  {
+   "name": "brace-expansion 5.0.7 (embedded)",
+   "license": "MIT",
+   "urls": [
+    "https://raw.githubusercontent.com/juliangruber/brace-expansion/6e1bbf6ebf10cf9e2c6077fa2ad695795fc75e5e/LICENSE"
+   ]
+  },
+  {
+   "name": "WebGPU bindings (ext/webgpu)",
+   "license": "MIT",
+   "urls": [
+    "deno-source:ext/webgpu/LICENSE.md"
+   ]
+  }
+ ],
+ "crateLicenses": {
+  "aead-gcm-stream@0.4.0": "https://raw.githubusercontent.com/denoland/deno/6f5e8eb1a04c12ef91d19ae31d4e1bd148302392/LICENSE.md",
+  "alloc-stdlib@0.2.2": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE",
+  "backhand@0.25.1": "https://raw.githubusercontent.com/wcampbell0x2a/backhand/8d558cc151f81fb1916818cb34bc689e3d0822f8/LICENSE-MIT",
+  "base64-simd@0.8.0": "https://raw.githubusercontent.com/Nugine/simd/dff9585c080896a9ebdb8d6dcabce17bd69a0874/crates/base64-simd/LICENSE",
+  "block2@0.6.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "clipboard-win@5.3.0": "https://raw.githubusercontent.com/DoumanAsh/clipboard-win/f5c82a7986ab40b61fc11969cdc10a243e73c175/LICENSE",
+  "denokv_proto@0.14.0": "https://raw.githubusercontent.com/denoland/denokv/9e88053dc880c30eacc65f4b8fbfc79ec49524a3/LICENSE",
+  "denokv_remote@0.14.0": "https://raw.githubusercontent.com/denoland/denokv/9e88053dc880c30eacc65f4b8fbfc79ec49524a3/LICENSE",
+  "denokv_sqlite@0.14.0": "https://raw.githubusercontent.com/denoland/denokv/9e88053dc880c30eacc65f4b8fbfc79ec49524a3/LICENSE",
+  "dispatch2@0.3.1": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "dlopen2@0.6.1": "https://raw.githubusercontent.com/OpenByteDev/dlopen2/c1ca06007390d89e9adf2a4400176eba51ba9c28/LICENSE",
+  "dprint-swc-ext@0.26.0": "https://raw.githubusercontent.com/dprint/dprint-swc-ext/448f49a9b958eec4406a3a94a114c6f1f4c83fa1/LICENSE",
+  "error-code@3.2.0": "https://raw.githubusercontent.com/DoumanAsh/error-code/e4615e514db3ff64f5f1b328b4865b20a3dcdbc3/LICENSE",
+  "fqdn@0.5.2": "https://raw.githubusercontent.com/Orange-OpenSource/fqdn/3c6e2089ef5d7303998bfc219a6b9f2de68c1824/LICENSE.txt",
+  "gpu-descriptor-types@0.2.0": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/21e6b7526642ebf9abd48548434ba4599bf2190f/COPYING",
+  "gpu-descriptor@0.3.2": "https://raw.githubusercontent.com/zakarumych/gpu-descriptor/21e6b7526642ebf9abd48548434ba4599bf2190f/COPYING",
+  "hexf-parse@0.2.1": "https://raw.githubusercontent.com/lifthrasiir/hexf/0e69bc4f63895feb51e9b738a8a2d4ec9398957b/LICENSE",
+  "http-body@1.0.0": "https://raw.githubusercontent.com/hyperium/http-body/1fcaaff2e2cb3bc2083b8b32a9001ca1c39b91e2/http-body/LICENSE",
+  "import_map@0.25.0": "https://raw.githubusercontent.com/denoland/import_map/024525cdc9a5e4373a84dd5c39c43e5e4291da6e/LICENSE",
+  "lax-core@0.3.0": "https://raw.githubusercontent.com/bartlomieju/lax/ab21238ea00a9fd663869a5562eda1e3541fdadd/LICENSE",
+  "libffi@5.1.0": "https://raw.githubusercontent.com/libffi-rs/libffi-rs/954ac73e6d6014e774631e171d9eec4734752639/LICENSE-MIT",
+  "objc2-core-foundation@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-encode@4.1.0": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-foundation@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-metal@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2-quartz-core@0.3.2": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "objc2@0.6.4": "https://raw.githubusercontent.com/madsmtm/objc2/7ae07cf7fd238026137ace8e62f94a43cab4870a/LICENSE-MIT.txt",
+  "pretty_yaml@0.5.0": "https://raw.githubusercontent.com/g-plane/pretty_yaml/5ca8d31aa76c546acec785b2f56e8ca1f284671f/LICENSE",
+  "profiling@1.0.15": "https://raw.githubusercontent.com/aclysma/profiling/da44bd1c5497c665c0f00e5d70594fc14d390b4b/LICENSE-MIT",
+  "sys_traits@0.1.28": "https://raw.githubusercontent.com/dsherret/sys_traits/102becdc81c7020675cf2c273c71559fde46854a/LICENSE",
+  "vsimd@0.8.0": "https://raw.githubusercontent.com/Nugine/simd/dff9585c080896a9ebdb8d6dcabce17bd69a0874/crates/vsimd/LICENSE",
+  "wasmparser@0.244.0": "https://raw.githubusercontent.com/bytecodealliance/wasm-tools/c42b6f1e79b4aa64cc5fa570d4bcaba3139a5f2c/crates/wasmparser/LICENSE-MIT",
+  "web-transport-proto@0.2.7": "https://raw.githubusercontent.com/kixelated/web-transport/401fe1f376569b47b62a28a55839d20629248513/LICENSE-MIT",
+  "yaml_parser@0.2.1": "https://raw.githubusercontent.com/g-plane/pretty_yaml/5ca8d31aa76c546acec785b2f56e8ca1f284671f/LICENSE",
+  "yasna@0.5.2": "https://raw.githubusercontent.com/qnighy/yasna.rs/e9da0a2b6b5cab64f32b64bfd9bbb9580bc4ddec/LICENSE-MIT",
+  "zune-core@0.4.12": "https://raw.githubusercontent.com/etemesi254/zune-image/95336919a6c36b7f96938afe5896cb47784bdb1b/crates/zune-core/LICENSE-MIT",
+  "zune-jpeg@0.4.13": "https://raw.githubusercontent.com/etemesi254/zune-image/95336919a6c36b7f96938afe5896cb47784bdb1b/crates/zune-jpeg/LICENSE-MIT"
+ }
+}

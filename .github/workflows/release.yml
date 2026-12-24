@@ -197,6 +197,10 @@ jobs:
           path: release-artifacts/windows
       - name: Verify complete artifact set from this revision and run
         run: node scripts/verify-release-artifacts.mjs release-artifacts "${GITHUB_REF_NAME#v}"
+      - name: Pack the source of the bundled GPL and LGPL tools
+        run: |
+          node scripts/check-youtube-redistribution.mjs
+          node scripts/assemble-third-party-sources.mjs release-artifacts "${GITHUB_REF_NAME#v}"
       - name: Install the pinned Tauri signer without running package scripts
         run: npm ci --ignore-scripts
       - name: Sign updates, then draft, upload, verify and publish stable release

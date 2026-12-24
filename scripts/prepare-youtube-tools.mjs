@@ -78,7 +78,7 @@ export async function prepare({downloadTools=false,target=targets[`${process.pla
  const files=toolFiles(target),directory=join(root,'src-tauri/binaries');
  if(!downloadTools){
   const receipt=await verifyToolchain(directory,target);
-  for(const file of ['NOTICE.md','YT_DLP_THIRD_PARTY_LICENSES.txt','DENO_LICENSE.md','FFMPEG_COPYING.LGPLv2.1','FFMPEG_SOURCE.md','redistribution.json','deno-entitlements.plist','ffmpeg-9.0.2.tar.xz.asc','ffmpeg-devel.asc'])if(!existsSync(join(resource,file)))throw new Error(`YouTube redistribution file missing: ${file}`);
+  for(const file of ['NOTICE.md','YT_DLP_THIRD_PARTY_LICENSES.txt','YT_DLP_ADDITIONAL_LICENSES.txt','GPL-3.0.txt','DENO_THIRD_PARTY_LICENSES.txt','SOURCES.md','corresponding-sources.json','DENO_LICENSE.md','FFMPEG_COPYING.LGPLv2.1','FFMPEG_SOURCE.md','redistribution.json','deno-entitlements.plist','ffmpeg-9.0.2.tar.xz.asc','ffmpeg-devel.asc'])if(!existsSync(join(resource,file)))throw new Error(`YouTube redistribution file missing: ${file}`);
   for(const input of manifest.sourceArchives)await verifyFile(join(resource,'sources',input.file),input);
   console.log(`Verified bundled YouTube tools: ${target}; ${Object.values(receipt.files).reduce((sum,file)=>sum+file.bytes,0)} executable bytes; pinned sources and notices present.`);return receipt;
  }

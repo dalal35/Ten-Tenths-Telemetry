@@ -12,7 +12,7 @@ license notices are included in `public/fonts/plex-sans-OFL.txt` and
 
 The application bundles yt-dlp 2026.10.26 (official standalone GPL-3.0-or-later distribution, including Python/EJS), Deno 2.9.8 (MIT and bundled component licenses), and separately executed FFmpeg/ffprobe 9.0.2 (minimal LGPL-2.1-or-later build). Pinned input hashes, complete upstream yt-dlp aggregate license text, Deno license, FFmpeg license/source/signature/build recipe and top-level source archives are installed in `resources/youtube/`. No user tool installation or executable self-update is required.
 
-The official yt-dlp standalone's complete corresponding-source closure and Deno's complete component-notice inventory remain unaudited. Actual release publication is blocked by `scripts/check-youtube-redistribution.mjs` until the missing exact sources/notices are verified; included top-level sources are not claimed to complete that obligation. See [managed tool distribution](docs/youtube-toolchain.md). No new written source offer is made.
+yt-dlp's executable includes mutagen (GPL-2.0-or-later) and Deno's includes sine and cosine routines from the GNU C Library (LGPL-2.1-or-later). The notices for every component are in `resources/youtube/`. Their complete source is published beside the installers of each release as `Ten-Tenths-Telemetry_<version>_third-party-sources.tar`; `resources/youtube/SOURCES.md` has the link and rebuilding directions. See [managed tool distribution](docs/youtube-toolchain.md).
 
 ## Offline driving coach
 
