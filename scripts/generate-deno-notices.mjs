@@ -2,12 +2,11 @@
 // Usage: node scripts/generate-deno-notices.mjs <directory containing the extracted deno_src.tar.gz>
 // Needs cargo and network access. Review the diff; the output is a checked-in release input.
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
-import {existsSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
-import {basename,dirname,join,relative,resolve} from 'node:path';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join,relative,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {clean,licenseCollector,linkedCrates,load,walk} from './license-notices.mjs';
 
-const targets=['x86_64-pc-windows-msvc','aarch64-apple-darwin'];
 const root=fileURLToPath(new URL('../',import.meta.url)),resource=join(root,'src-tauri/resources/youtube');
 const deno=resolve(process.argv[2]??'');
 const pins=JSON.parse(readFileSync(join(root,'scripts/deno-notice-sources.json'),'utf8'));
@@ -15,52 +14,11 @@ const version=JSON.parse(readFileSync(join(resource,'manifest.json'),'utf8')).to
 assert.equal(pins.denoVersion,version,'Review deno-notice-sources.json for the new Deno version first');
 assert(readFileSync(join(deno,'cli/Cargo.toml'),'utf8').includes(`version = "${version}"`),'Wrong Deno source directory');
 
-const walk=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(entry=>{const path=join(directory,entry.name);return entry.isDirectory()?walk(path):entry.isFile()?[path]:[];});
-// Dependencies linked into the executable: normal edges only, without compile-time proc macros.
-function linkedCrates(target){
- const data=JSON.parse(execFileSync('cargo',['metadata','--locked','--format-version','1','--filter-platform',target,'--manifest-path',join(deno,'cli/Cargo.toml')],{encoding:'utf8',cwd:deno,maxBuffer:2**28,stdio:['ignore','pipe','inherit']}));
- const packages=new Map(data.packages.map(item=>[item.id,item])),nodes=new Map(data.resolve.nodes.map(node=>[node.id,node]));
- const seen=new Set(),queue=[data.packages.find(item=>item.name==='deno').id];
- while(queue.length){
-  const id=queue.pop();if(seen.has(id))continue;seen.add(id);
-  for(const edge of nodes.get(id).deps)if(edge.dep_kinds.some(kind=>kind.kind===null)&&!packages.get(edge.pkg).targets.some(item=>item.kind.includes('proc-macro')))queue.push(edge.pkg);
- }
- return [...seen].map(id=>packages.get(id)).filter(item=>item.source);
-}
-const crates=new Map();
-for(const target of targets)for(const item of linkedCrates(target))crates.set(`${item.name}@${item.version}`,item);
+const crates=linkedCrates(join(deno,'cli/Cargo.toml'),'deno'),{texts,add,addCrates}=licenseCollector();
+const source=url=>url.startsWith('deno-source:')?readFileSync(join(deno,url.slice(12)),'utf8'):load(url);
+for(const component of pins.components)for(const url of component.urls)add(await source(url),component.name);
 
-const texts=new Map();
-const clean=text=>text.replaceAll('\r\n','\n').replace(/[ \t]+$/gm,'').trim();
-function add(text,component){
- text=clean(text);if(!text)return;
- // The Apache appendix only differs in its example copyright line; print the licence once.
- const words=text.replace(/\s+/g,' ');
- const key=/Apache License Version 2\.0, January 2004/.test(words)&&words.length<12500?'apache-2.0':words;
- if(!texts.has(key))texts.set(key,{text,components:new Set()});
- texts.get(key).components.add(component);
-}
-async function load(url){
- if(url.startsWith('deno-source:'))return readFileSync(join(deno,url.slice(12)),'utf8');
- const response=await fetch(url,{signal:AbortSignal.timeout(60000)});assert(response.ok,`HTTP ${response.status}: ${url}`);return response.text();
-}
-for(const component of pins.components)for(const url of component.urls)add(await load(url),component.name);
-
-const generic=[];
-for(const [id,item] of [...crates].sort(([a],[b])=>a.localeCompare(b))){
- const directory=dirname(item.manifest_path);
- const files=walk(directory).filter(path=>/licen[sc]e|copying|notice|copyright/i.test(basename(path))&&!/\.(rs|py|c|h|go|js|ts|html|toml|json|sh|pl)$/i.test(path));
- let found=false;
- for(const path of files){
-  const text=readFileSync(path,'utf8');
-  // Dual-licensed native code is used under its permissive option (zstd, liblzma), so its unused GPL text is left out.
-  if(/^\s*(The )?GNU (LESSER |LIBRARY )?GENERAL PUBLIC LICENSE/im.test(text.slice(0,400)))continue;
-  add(text,id);found=true;
- }
- if(!found&&pins.crateLicenses[id]){add(await load(pins.crateLicenses[id]),id);found=true;}
- if(!found&&/^Apache-2\.0( WITH LLVM-exception)?$/.test(item.license??'')){texts.get(item.license.includes('LLVM')?[...texts.keys()].find(key=>key.includes('LLVM Exceptions')):'apache-2.0').components.add(id);found=true;}
- if(!found){assert(/\bMIT\b/.test(item.license??''),`No licence text for ${id}: ${item.license}`);generic.push(`${id}: Copyright (c) ${item.authors.map(author=>author.replace(/\s*<.*>/,'')).join(', ')||`the ${item.name} authors`} (${item.repository??'https://crates.io/crates/'+item.name})`);}
-}
+const generic=await addCrates(crates,pins.crateLicenses);
 // Copyright headers of third-party code embedded as JavaScript, TypeScript or Rust source in Deno itself.
 const headers=new Map();
 for(const directory of ['ext','runtime','cli','libs'])for(const path of walk(join(deno,directory))){

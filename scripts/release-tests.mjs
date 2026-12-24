@@ -179,3 +179,11 @@ test('Deno crates come from its lockfile with their checksums',()=>{
  assert.deepEqual(lockedCrates(`version = 4\n${crate('deno','')}\n${crate('v8',registry)}`),[{file:'deno-crates/v8-1.0.0+b.crate',url:'https://static.crates.io/crates/v8/v8-1.0.0%2Bb.crate',sha256:sum}]);
  assert.throws(()=>lockedCrates(crate('fork','source = "git+https://example.com/fork"\n')),/Unsupported crate source/);
 });
+test('the app licence list matches the locked dependencies',()=>{
+ const read=path=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8'),regenerate='Run node scripts/generate-app-notices.mjs';
+ const listed=kind=>[...read('src-tauri/resources/APP_THIRD_PARTY_LICENSES.txt').matchAll(new RegExp(`^${kind} (\\S+) \\|`,'gm'))].map(match=>match[1]);
+ const locked=new Set([...read('src-tauri/Cargo.lock').matchAll(/^name = "(.+)"\r?\nversion = "(.+)"/gm)].map(match=>`${match[1]}@${match[2]}`)),crates=listed('crate');
+ assert(crates.length>0);assert.deepEqual(crates.filter(id=>!locked.has(id)),[],regenerate);
+ const packages=Object.entries(JSON.parse(read('package-lock.json')).packages).filter(([path,item])=>path&&!item.dev&&!item.optional).map(([path,item])=>`${path.replace(/^.*node_modules\//,'')}@${item.version}`);
+ assert.deepEqual(listed('npm').sort(),packages.sort(),regenerate);
+});

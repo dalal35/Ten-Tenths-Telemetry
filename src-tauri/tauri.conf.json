@@ -60,6 +60,7 @@
     ],
     "resources": [
       "../THIRD_PARTY_NOTICES.md",
+      "resources/APP_THIRD_PARTY_LICENSES.txt",
       "resources/coach/",
       "resources/youtube/"
     ]

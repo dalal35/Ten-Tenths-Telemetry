@@ -1,5 +1,12 @@
 # Third-party notices
 
+## Rust and npm packages
+
+The packages compiled into the application, with their license texts and the source
+locations for the MPL-2.0 ones, are listed in `resources/APP_THIRD_PARTY_LICENSES.txt`.
+After changing a dependency, run `npm ci` and `node scripts/generate-app-notices.mjs`,
+then review the diff.
+
 ## Interface typography
 
 IBM Plex Sans (Regular, Medium, SemiBold) and IBM Plex Mono (Regular) are bundled
