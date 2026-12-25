@@ -8,6 +8,7 @@ The biggest update since 0.1.3: an AI Driving Coach, YouTube onboard videos, in-
 - **YouTube videos.** Download your onboard from YouTube and line it up with your telemetry, the same way as a local MP4 or MOV. It plays from a copy on your computer.
 - **In-app updates.** The app checks for a new version when it opens. You choose when to download and install it.
 - **New interface.** Every workspace has been redesigned, in both the dark and light themes.
+- **Window position on Mac.** The app reopens at the size and place you left it, as it already did on Windows.
 - **Clearer session names.** Driver, track and session names from the logger are tidied up for display. Your recordings are not changed.
 
 ## Installing

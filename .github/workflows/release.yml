@@ -85,6 +85,8 @@ jobs:
         run: |
           node scripts/prepare-coach-model.mjs --download
           npm run build:mac
+      - name: Packaged app reopens its window where it was closed
+        run: node scripts/verify-macos-window.mjs
       - name: Inspect and stage native artifacts
         run: node scripts/stage-release-artifacts.mjs macos "${{ runner.temp }}/ttt-release"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
