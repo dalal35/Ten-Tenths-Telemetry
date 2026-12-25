@@ -30,7 +30,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ4NEY4NkQwMUZBMUY1NzYKUldSMjlhRWYwSVpQMkw1WVMyMUxOQld2YnVMcjN5dytzSS9uQm5tVzd1bUoybGQxSFBBWWpFdngK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVBMDhDQ0NCREJCNkUxRUYKUldUdjRiYmJ5OHdJV21peDVoc1RnVEt1aDRORGY1Z0h2bytrWnhvb1NaakZJKzl1QnhpUXRRNUIK",
       "endpoints": [
         "https://github.com/dalal35/ten-tenths-telemetry/releases/latest/download/latest.json"
       ],
