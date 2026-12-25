@@ -48,6 +48,7 @@ src-tauri/resources/youtube/sources/
 .codegraph/
 
 # Browser demo / Pages build
+dist-website/
 
 # Local browser-automation output.
 .playwright-mcp/

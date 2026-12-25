@@ -27,7 +27,9 @@
     "test:coach:premium": "node scripts/verify-coach-premium.mjs",
     "test:canvas": "node scripts/verify-canvas.mjs",
     "test:video": "node scripts/verify-video.mjs",
-    "test:video:premium": "node scripts/verify-video-premium.mjs"
+    "test:video:premium": "node scripts/verify-video-premium.mjs",
+    "build:website": "tsc -p tsconfig.website.json && node scripts/build-website.mjs",
+    "test:website": "node scripts/verify-website.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.8.0",
