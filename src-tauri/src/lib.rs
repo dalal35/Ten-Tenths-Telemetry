@@ -1,5 +1,5 @@
 pub mod coach;
-#[cfg(any(windows, test))]
+#[cfg(any(windows, target_os = "macos", test))]
 mod desktop;
 pub mod library;
 pub mod merging;

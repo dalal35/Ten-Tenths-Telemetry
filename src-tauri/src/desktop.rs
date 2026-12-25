@@ -1,5 +1,6 @@
 //! Reopen the main window where it was closed. Windows uses the window-state plugin
 //! and the geometry validation below; macOS uses AppKit's own saved window frame.
+#[cfg(any(windows, test))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Rect {
     x: i32,
@@ -8,6 +9,7 @@ struct Rect {
     height: u32,
 }
 
+#[cfg(any(windows, test))]
 fn visible_rect(window: Rect, areas: &[Rect]) -> Option<Rect> {
     let overlap = |area: &Rect| {
         let width = (i64::from(window.x) + i64::from(window.width))

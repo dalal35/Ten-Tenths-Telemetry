@@ -26,6 +26,9 @@ pub const MODEL_SHA256: &str = "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412ee
 const CONTEXT: u32 = 6144;
 const PREFILL_BATCH: u32 = 128;
 const MAX_TOKENS: usize = 768;
+/// Long enough for a slow CPU: Windows has no GPU backend, and a request that takes
+/// seconds on Metal took 32-52 s on a two-core hosted Windows machine.
+const DEADLINE: Duration = Duration::from_secs(240);
 const MAX_OUTPUT: usize = 8192;
 pub const MAX_EVIDENCE_SUMMARY: usize = 4096;
 pub const REASONING_VERSION: &str = "evidence-coach-v12-short-corner-identities";
@@ -110,7 +113,7 @@ fn native(e: impl std::fmt::Display) -> RuntimeError {
 fn check(cancel: &AtomicBool, start: Instant) -> Result<(), RuntimeError> {
     if cancel.load(Ordering::Relaxed) {
         Err(RuntimeError::Cancelled)
-    } else if start.elapsed() > Duration::from_secs(90) {
+    } else if start.elapsed() > DEADLINE {
         Err(RuntimeError::Limit)
     } else {
         Ok(())

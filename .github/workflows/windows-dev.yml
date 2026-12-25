@@ -7,27 +7,6 @@ on:
 permissions: {contents: read}
 defaults: {run: {shell: bash}}
 jobs:
-  windows:
-    runs-on: windows-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with: {persist-credentials: false}
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
-        with: {node-version: '22'}
-      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec
-        with: {toolchain: stable-x86_64-pc-windows-msvc}
-      - run: |
-          mkdir -p src-tauri/binaries dist && echo x > dist/index.html
-          for b in yt-dlp deno ffmpeg ffprobe; do echo x > src-tauri/binaries/$b-x86_64-pc-windows-msvc.exe; done
-          node scripts/prepare-coach-model.mjs --download
-          sed -i 's/from_secs(90)/from_secs(900)/' src-tauri/src/coach/runtime.rs
-          cargo build --release --locked --manifest-path src-tauri/Cargo.toml --example tmp_timing
-          ls src-tauri/target/release/examples
-          pwsh -c "Get-CimInstance Win32_Processor | Select Name,NumberOfCores,NumberOfLogicalProcessors | Format-List"
-          cargo run --release --locked --manifest-path src-tauri/Cargo.toml --example tmp_timing -- src-tauri/resources/coach/model.gguf cpu
-          sed -i 's/n.get().saturating_sub(2).clamp(1, 4)/4/' src-tauri/src/coach/runtime.rs
-          cargo run --release --locked --manifest-path src-tauri/Cargo.toml --example tmp_timing -- src-tauri/resources/coach/model.gguf cpu
   macos:
     runs-on: macos-15
     timeout-minutes: 45
@@ -46,6 +25,5 @@ jobs:
           node scripts/verify-macos-window.mjs
       - if: always()
         run: |
-          sed -i '' 's/from_secs(90)/from_secs(900)/' src-tauri/src/coach/runtime.rs
           cargo run --release --locked --target aarch64-apple-darwin --manifest-path src-tauri/Cargo.toml --example tmp_timing -- src-tauri/resources/coach/model.gguf cpu
           cargo run --release --locked --target aarch64-apple-darwin --manifest-path src-tauri/Cargo.toml --example tmp_timing -- src-tauri/resources/coach/model.gguf
