@@ -4,13 +4,11 @@ import {readFile, stat} from 'node:fs/promises';
 import {resolve, extname, relative, isAbsolute, sep} from 'node:path';
 import {expect} from '@playwright/test';
 import {launchBrowser} from './browser.mjs';
-import {verifyWorkspaceRoute} from './verify-workspace-route.mjs';
-import {verifyNarrative} from './verify-website-narrative.mjs';
 import {verifyDownloads} from './verify-website-downloads.mjs';
 
 // Exercise the production artifact beneath a project prefix, as on GitHub Pages.
 const root=resolve(process.env.WEBSITE_TEST_ROOT || 'dist-website'), prefix='/Ten-Tenths-Telemetry/';
-const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json'};
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg'};
 const server=createServer(async(req,res)=>{
   try {
     const url=new URL(req.url,'http://localhost');
@@ -38,27 +36,39 @@ try {
     window.__TAURI_INTERNALS__={invoke:()=>{throw new Error('Native API invoked in website');}};
   });
   await page.goto(url);
-  await verifyWorkspaceRoute({page,url});
-  await page.setViewportSize({width:1440,height:1000});
-  await page.goto(url);
-  await verifyNarrative({page,browser,url,origin,errors,badRequests,consoleErrors});
   await expect(page.locator('iframe')).toHaveCount(0);
-  await expect(page.getByRole('link',{name:/Explore live demo/}).first()).toHaveAttribute('href','#live-demo');
-  await expect(page.locator('#showcase-preview')).toBeVisible();
-  await page.getByRole('tab',{name:/Grip & shifts/}).click();
-  await expect(page.locator('#showcase-preview')).toHaveAttribute('src',/advanced.webp/);
-  await page.keyboard.press('Home');
-  await expect(page.getByRole('tab',{name:/Lap comparison/})).toHaveAttribute('aria-selected','true');
-  await page.getByRole('tab',{name:/Video sync/}).click();
-  await expect(page.locator('#showcase-caption')).toContainText('video');
+  await expect(page.getByRole('link',{name:'Try the live demo'})).toHaveAttribute('href','#live-demo');
+  // The hero draws a lap that moves, pauses on request and stops when nobody can see it.
+  const hero=page.locator('#hero-canvas'),state=value=>expect(hero).toHaveAttribute('data-state',value);
+  const picture=()=>hero.evaluate(canvas=>canvas.toDataURL());
+  await state('running');
+  const lit=await hero.evaluate(canvas=>{const {data}=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);let gain=0,loss=0;for(let i=0;i<data.length;i+=4){if(data[i]<90&&data[i+1]>170&&data[i+2]>170)gain++;if(data[i]>200&&data[i+1]>140&&data[i+2]<120)loss++;}return {gain,loss};});
+  assert.ok(lit.gain>500&&lit.loss>200,`Hero shows gained and lost time: ${JSON.stringify(lit)}`);
+  const moving=await picture();
+  await expect.poll(async()=>await picture()!==moving,{message:'Hero lap moves'}).toBe(true);
+  await page.getByRole('button',{name:'Pause the lap'}).click();
+  await state('still');
+  const held=await picture();
+  await page.waitForTimeout(250);
+  assert.equal(await picture(),held,'Paused hero holds still');
+  await page.getByRole('button',{name:'Play the lap'}).click();
+  await state('running');
+  await page.locator('#coach').scrollIntoViewIfNeeded();
+  await state('still');
+  await expect(page.locator('.nav-links a[aria-current]')).toHaveCount(1);
+  for(const image of await page.locator('main img').all()){
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate(el=>el.complete&&el.naturalWidth>0),{message:`${await image.getAttribute('src')} loads`}).toBe(true);
+  }
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await state('running');
   await page.locator('#demo-open').click();
   await expect(page.locator('dialog')).toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-motion-state','suspended');
+  await state('still');
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().filter(animation=>animation.playState==='running').length),{message:'Landing animation work stops during interactive demo'}).toBe(0);
   await expect(page.locator('iframe')).toHaveAttribute('src','./demo/index.html');
   await page.keyboard.press('Escape');
   await expect(page.locator('dialog')).not.toBeVisible();
-  await expect(page.locator('html')).toHaveAttribute('data-motion-state','active');
   await expect(page.locator('iframe')).toHaveCount(1);
   await page.locator('#demo-open').click();
   await expect(page.locator('iframe')).toHaveCount(1);
@@ -76,13 +86,10 @@ try {
     await expect(link).toContainText('Download');
     await link.click();
     await expect(page).toHaveURL(/#download$/);
-    await expect.poll(()=>page.locator('#download').evaluate(el=>Math.abs(el.getBoundingClientRect().top))).toBeLessThan(110);
+    // Download is the last section, so a tall window can reach the page end before its top.
+    for(const target of ['#download-title','#mac-download','#windows-download'])await expect(page.locator(target)).toBeInViewport({ratio:1});
     await page.goto(url);
   }
-  await page.getByRole('tab',{name:/Lap comparison/}).click();
-  await page.locator('#showcase-preview').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'test-results/website-showcase.png',animations:'disabled'});
-  await page.goto(url);
   await page.screenshot({path:'test-results/website-homepage.png',fullPage:true,animations:'disabled'});
   await page.goto(url+'demo/index.html');
   const frame=page;
@@ -155,7 +162,6 @@ try {
   assert.equal(await frame.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Demo fits mobile viewport');
   await page.screenshot({path:'test-results/website-mobile.png'});
   await page.goto(url);
-  assert.equal(await page.locator('.showcase-panel').evaluate(el=>getComputedStyle(el).transform),'none','Mobile omits perspective showcase motion');
   await page.locator('.menu-toggle').click();
   await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded','true');
   await page.keyboard.press('Escape');
@@ -163,7 +169,8 @@ try {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.reload();
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto','Reduced motion disables smooth scrolling');
-  await expect(page.locator('#showcase-preview')).toBeVisible();
+  await state('still');
+  await expect(page.locator('#hero-toggle')).toBeHidden();
   await page.screenshot({path:'test-results/website-homepage-mobile.png',fullPage:true,animations:'disabled'});
   await expect(page.locator('#hero-download')).toHaveText(/Download/);
   await page.locator('#hero-download').click();
@@ -173,7 +180,7 @@ try {
     await page.setViewportSize({width,height:1000});
     await page.goto(url);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Homepage fits ${width}px viewport`);
-    await expect(page.locator('.hero-trace svg')).toBeVisible();
+    await expect(hero).toBeVisible();
   }
   await expect(page.locator('#mac-download')).toHaveAttribute('href',/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg$/);
   await expect(page.locator('#windows-download')).toHaveAttribute('href',/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe$/);
@@ -181,7 +188,8 @@ try {
   await noJS.goto(url);
   await expect(noJS.locator('#hero-title')).toBeVisible();
   await expect(noJS.locator('#mac-download')).toHaveAttribute('href',/aarch64.dmg$/);
-  assert.equal(await noJS.locator('.telemetry-primary').evaluate(el=>parseFloat(getComputedStyle(el).strokeDashoffset)),0,'No-JS trace remains drawn');
+  await expect(noJS.locator('.hero-lap img')).toBeVisible();
+  await expect(noJS.locator('.demo-direct')).toHaveAttribute('href','./demo/index.html');
   await noJS.close();
   assert.deepEqual(errors,[],'Browser errors');assert.deepEqual(consoleErrors,[],'Console errors');assert.deepEqual(badRequests,[],'Production asset paths');
   console.log('Website production-path navigation, laps, synchronized plots/map, analysis, video and mobile checks passed.');

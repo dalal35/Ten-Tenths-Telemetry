@@ -1,4 +1,4 @@
-import {createLandingMotion} from './motion.js';
+import {createHero} from './hero.js';
 
 /* Landing interactions; the React workspace is loaded only on request. */
 (() => {
@@ -22,61 +22,7 @@ import {createLandingMotion} from './motion.js';
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
-  let motion;
-
-  const previews = {
-    telemetry: {image:'telemetry', alt:'Actual Ten Tenths telemetry workspace with lap overlays, speed and RPM plots and a synchronized GPS track map; synthetic sample data',caption:'Compare speed, RPM and delta. Follow the same moment across every trace and the GPS map.'},
-    advanced: {image:'advanced', alt:'Actual Ten Tenths advanced analysis workspace showing G-G traction and shift analysis with synthetic sample data',caption:'Inspect grip usage, channel distributions and shift recovery with advanced analysis views.'},
-    video: {image:'video', alt:'Actual Ten Tenths browser video workspace with an explicitly synthetic track illustration and synchronized telemetry',caption:'Connect video and telemetry in one timeline. Browser preview uses an illustrated sample; desktop supports local onboard footage.'}
-  };
-  const tabs = [...document.querySelectorAll('[data-feature]')];
-  const preview = document.querySelector('#showcase-preview');
-  function selectFeature(tab) {
-    const feature = previews[tab.dataset.feature];
-    tabs.forEach(button => { const selected = button === tab; button.setAttribute('aria-selected',String(selected)); button.tabIndex = selected ? 0 : -1; });
-    document.querySelector('#showcase-panel').setAttribute('aria-labelledby',tab.id);
-    if (!preview.src.endsWith(`/assets/${feature.image}.webp`)) preview.src = `./assets/${feature.image}.webp`;
-    preview.alt = feature.alt;
-    document.querySelector('#showcase-caption').textContent = feature.caption;
-    motion?.transitionPreview(preview);
-  }
-  tabs.forEach((tab,index) => {
-    tab.addEventListener('click',()=>selectFeature(tab));
-    tab.addEventListener('keydown',event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index+1)%tabs.length;
-      if (event.key === 'ArrowLeft') next = (index+tabs.length-1)%tabs.length;
-      if (event.key === 'Home') next=0;
-      if (event.key === 'End') next=tabs.length-1;
-      if (next !== undefined) { event.preventDefault(); tabs[next].focus(); selectFeature(tabs[next]); }
-    });
-  });
-
-  let narrativeFeature = 'telemetry';
-  let pendingNarrativeFeature = false;
-  const syncNarrativeFeature = () => {
-    const tab = tabs.find(button => button.dataset.feature === narrativeFeature);
-    // Keyboard/pointer ownership always wins while a visitor is using the tabs.
-    if (tab && !document.querySelector('.showcase-tabs').contains(document.activeElement)) {
-      selectFeature(tab);
-      pendingNarrativeFeature = false;
-    }
-  };
-  document.addEventListener('narrative:feature',event => {
-    narrativeFeature = event.detail;
-    pendingNarrativeFeature = true;
-    syncNarrativeFeature();
-  });
-  document.querySelector('.showcase-tabs').addEventListener('focusout',() => queueMicrotask(() => {
-    if (document.documentElement.dataset.motionState !== 'active') pendingNarrativeFeature = false;
-    if (pendingNarrativeFeature) syncNarrativeFeature();
-  }));
-  motion = createLandingMotion();
-  // Decode the other real workspace views before they become the story focus.
-  const warmPreviews = () => ['advanced','video'].forEach(name => {
-    const image = new Image(); image.src = `./assets/${name}.webp`; image.decode?.().catch(()=>{});
-  });
-  window.addEventListener('scroll',warmPreviews,{once:true,passive:true});
+  const hero = createHero(document.querySelector('#hero-canvas'), document.querySelector('#hero-toggle'));
 
   const dialog = document.querySelector('.demo-dialog');
   document.querySelector('#demo-open').addEventListener('click',() => {
@@ -87,10 +33,10 @@ import {createLandingMotion} from './motion.js';
       document.querySelector('#demo-mount').append(frame);
     }
     dialog.showModal();
-    motion.suspend();
+    hero?.suspend();
   });
   document.querySelector('#demo-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=> { motion.resume(); document.querySelector('#demo-open').focus(); });
+  dialog.addEventListener('close',()=> { hero?.resume(); document.querySelector('#demo-open').focus(); });
   window.addEventListener('message',event=> { if (event.origin===location.origin && event.source===document.querySelector('#demo-mount iframe')?.contentWindow && event.data==='demo:escape') dialog.close(); });
   const sections = [...document.querySelectorAll('main section[id]')];
   const links = [...document.querySelectorAll('.nav-links a')];
@@ -130,6 +76,6 @@ import {createLandingMotion} from './motion.js';
     } finally { clearTimeout(timer); }
   }
   hydrateLatestRelease();
-  window.addEventListener('pagehide',()=> { motion.suspend(); sectionObserver.disconnect(); });
-  window.addEventListener('pageshow',event=> { if (event.persisted) { motion.resume(); sections.forEach(section=>sectionObserver.observe(section)); } });
+  window.addEventListener('pagehide',()=> { hero?.suspend(); sectionObserver.disconnect(); });
+  window.addEventListener('pageshow',event=> { if (event.persisted) { hero?.resume(); sections.forEach(section=>sectionObserver.observe(section)); } });
 })();

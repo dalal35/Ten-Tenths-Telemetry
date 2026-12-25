@@ -1,13 +1,14 @@
 # Landing fonts
 
-Self-hosted Latin WOFF2 files preserve the existing landing-page typography and
-remove the render-blocking Google Fonts stylesheet. DM Sans and Space Grotesk
-contain variable weights; IBM Plex Mono supplies the landing's regular labels.
-The corresponding SIL Open Font Licenses are included alongside these files.
+Self-hosted Latin WOFF2 files, so the page never requests a font from another host.
+The SIL Open Font License for each family is included alongside.
 
-Sources (downloaded 2026-10-20):
-
-- DM Sans: https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2
-- Space Grotesk: https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2
-- IBM Plex Mono: https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2
+- `saira-condensed-latin.woff2`: headlines and figures. Saira with its width axis fixed
+  at 82 and its weight limited to 600-700, which cuts the file from 99 kB to 22 kB.
+  Source: https://fonts.gstatic.com/s/saira/v23/memwYa2wxmKQyNknTZM.woff2, then
+  `fonttools varLib.instancer <file> wdth=82 wght=600:700`.
+- `inter-latin.woff2`: body text, variable weight.
+  Source: https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2
 - Licenses: https://github.com/google/fonts/tree/main/ofl
+
+Downloaded 2026-12-25.
