@@ -10,22 +10,39 @@ let browser;
 try{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  browser=await launchBrowser();
- const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
- await page.goto(`http://127.0.0.1:${server.address().port}/demo/index.html`);
+ const origin=`http://127.0.0.1:${server.address().port}`;
+ const open=async(path,options,css)=>{const page=await browser.newPage(options);await page.route('https://api.github.com/**',route=>route.abort());await page.goto(origin+path);await page.addStyleTag({content:css});await page.evaluate(()=>document.fonts.ready);return page;};
+ // Encodes a screenshot in the browser, so no image library is needed.
+ const save=async(page,name,options={})=>{
+  const png=await page.screenshot({animations:'disabled',...options}),type=name.endsWith('.jpg')?'image/jpeg':'image/webp';
+  const data=await page.evaluate(async({data,type})=>{const image=new Image();image.src=data;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);return canvas.toDataURL(type,.84).split(',')[1];},{data:`data:image/png;base64,${png.toString('base64')}`,type});
+  await writeFile(`website/assets/${name}`,Buffer.from(data,'base64'));
+ };
+ const settle=page=>page.waitForTimeout(700); // canvases resize after their container
+
+ // The app on plain black, so on the page it sits on the same ground as everything around it.
+ // Only its backdrop is changed: the panels, plots and data are what the app draws.
+ let page=await open('/demo/index.html',{viewport:{width:1440,height:900},deviceScaleFactor:2,colorScheme:'dark'},`
+  .demo-disclosure{display:none!important}
+  html,body,#root>div,.app,.app::before,.app::after{background:#000!important}
+  .titlebar,.explorer-slot,.chart-workspace,.inspector,.segment-section,.track-map-frame,.plot-row,.plot-row+*,.workspace-graphs [class*=scrub],.workspace-graphs [class*=cursor-control]{background:#000!important;box-shadow:none!important}
+ `);
  await page.locator('.plot-row').first().waitFor();
- for(const [name,button] of [['telemetry','Telemetry'],['advanced','Advanced'],['video','Video']]){
-  await page.getByRole('button',{name:button,exact:true}).click();
-  await page.locator(name==='telemetry'?'.plot-row':name==='advanced'?'.advanced-workspace':'.video-workspace').first().waitFor();
-  await page.evaluate(()=>document.fonts.ready);
-  // Allow the canvas ResizeObserver to settle at its final dimensions.
-  await page.waitForTimeout(350);
-  const png=await page.screenshot();
-  const webp=await page.evaluate(async data=>{const image=new Image();image.src=data;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;canvas.getContext('2d').drawImage(image,0,0);return canvas.toDataURL('image/webp',.88).split(',')[1];},`data:image/png;base64,${png.toString('base64')}`);
-  await writeFile(`website/assets/${name}.webp`,Buffer.from(webp,'base64'));
-  if(name==='telemetry'){
-   const hero=await page.evaluate(async data=>{const image=new Image();image.src=data;await image.decode();const canvas=document.createElement('canvas');canvas.width=1140;canvas.height=450;canvas.getContext('2d').drawImage(image,300,415,1140,450,0,0,1140,450);return canvas.toDataURL('image/webp',.9).split(',')[1];},`data:image/png;base64,${png.toString('base64')}`);
-   await writeFile('website/assets/hero-telemetry.webp',Buffer.from(hero,'base64'));
-  }
- }
- console.log('Captured three actual workspace previews with synthetic demo data.');
+ // Rest the shared cursor on the east straight.
+ await page.getByRole('slider',{name:'Synchronized telemetry cursor'}).focus();
+ for(let i=0;i<20;i++)await page.keyboard.press('ArrowRight');
+ await page.evaluate(()=>document.activeElement.blur());
+ await settle(page);
+ await save(page,'workspace.webp');
+ await page.close();
+
+ // The hero as a still, for visitors without JavaScript and for link previews.
+ page=await open('/index.html',{viewport:{width:1440,height:900},reducedMotion:'reduce'},'.site-header,.hero-copy,.hero-foot{visibility:hidden}');
+ await settle(page);
+ await save(page,'hero.webp',{clip:{x:0,y:0,width:1440,height:900}});
+ await page.close();
+ page=await open('/index.html',{viewport:{width:1200,height:740},reducedMotion:'reduce'},'.nav-links,.header-download,.hero-copy .actions,.hero-foot{visibility:hidden}');
+ await settle(page);
+ await save(page,'social.jpg',{clip:{x:0,y:0,width:1200,height:630}});
+ console.log('Captured the workspace picture and hero stills, all with generated demo data.');
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
