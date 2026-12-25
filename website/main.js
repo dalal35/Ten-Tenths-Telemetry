@@ -5,8 +5,8 @@ import {createStage} from './stage.js';
 /* Landing interactions; the React workspace is loaded only on request. */
 (() => {
   const REPO = 'dalal35/Ten-Tenths-Telemetry';
-  const FALLBACK_RELEASE = 'v0.1.3';
-  const FALLBACK_DMG = `https://github.com/${REPO}/releases/download/${FALLBACK_RELEASE}/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg`;
+  const FALLBACK_RELEASE = 'v0.2.0';
+  const FALLBACK_DMG = `https://github.com/${REPO}/releases/download/${FALLBACK_RELEASE}/Ten-Tenths-Telemetry_0.2.0_aarch64.dmg`;
 
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#primary-navigation');
@@ -80,7 +80,7 @@ import {createStage} from './stage.js';
         document.querySelector('#mac-version').textContent = `Version ${version} · DMG installer`;
       }
     } catch (error) {
-      // Keep the known-good macOS fallback; the Windows beta link is static.
+      // Keep the known-good macOS fallback; the Windows link is static.
       // No third-party analytics or API keys are used.
       document.querySelector('#mac-download').href = FALLBACK_DMG;
     } finally { clearTimeout(timer); }

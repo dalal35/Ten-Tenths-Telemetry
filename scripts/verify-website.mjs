@@ -197,8 +197,8 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`Homepage fits ${width}px viewport`);
     await expect(hero).toBeVisible();
   }
-  await expect(page.locator('#mac-download')).toHaveAttribute('href',/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg$/);
-  await expect(page.locator('#windows-download')).toHaveAttribute('href',/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe$/);
+  await expect(page.locator('#mac-download')).toHaveAttribute('href',/Ten-Tenths-Telemetry_0.2.0_aarch64.dmg$/);
+  await expect(page.locator('#windows-download')).toHaveAttribute('href',/Ten-Tenths-Telemetry_0.2.0_x64-setup.exe$/);
   const noJS=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
   await noJS.goto(url);
   await expect(noJS.locator('#hero-title')).toBeVisible();

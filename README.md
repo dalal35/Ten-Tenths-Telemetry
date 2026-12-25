@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/latest"><img src="https://img.shields.io/github/v/release/dalal35/Ten-Tenths-Telemetry?label=stable&amp;color=0e7490" alt="Latest stable release" /></a>
   <img src="https://img.shields.io/badge/macOS-13%2B%20Apple%20Silicon-30363d" alt="macOS 13 or later on Apple Silicon" />
-  <img src="https://img.shields.io/badge/Windows-10%2F11%20x64%20beta-30363d" alt="Windows 10 or 11, x64, beta" />
+  <img src="https://img.shields.io/badge/Windows-10%2F11%20x64-30363d" alt="Windows 10 or 11, x64" />
 </p>
 
 <p align="center">
@@ -55,10 +55,10 @@ Ten Tenths reads the recordings your AiM logger makes and shows you where one la
 
 | Platform | Version | |
 | :--- | :--- | :--- |
-| macOS 13 or later, Apple Silicon | v0.1.3 | [Download DMG](https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg) |
-| Windows 10 or 11, x64 | v0.1.3 beta 1 | [Download installer](https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3-windows-beta.1/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe) |
+| macOS 13 or later, Apple Silicon | v0.2.0 | [Download DMG](https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.2.0/Ten-Tenths-Telemetry_0.2.0_aarch64.dmg) |
+| Windows 10 or 11, x64 | v0.2.0 | [Download installer](https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.2.0/Ten-Tenths-Telemetry_0.2.0_x64-setup.exe) |
 
-Checksums and release notes are on the [releases page](https://github.com/dalal35/Ten-Tenths-Telemetry/releases). The AI Driving Coach, YouTube downloads and the interface shown here arrive with the next release.
+Checksums and release notes are on the [releases page](https://github.com/dalal35/Ten-Tenths-Telemetry/releases).
 
 The first time you open the app, your system will ask you to confirm it:
 
