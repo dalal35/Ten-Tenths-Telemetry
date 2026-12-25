@@ -227,9 +227,9 @@ pub fn run() {
                 .app_data_dir()
                 .map_err(|e| format!("Cannot locate local library folder: {e}"))
                 .and_then(Library::open);
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             if let Err(error) = desktop::restore(app) {
-                eprintln!("Could not restore Windows window geometry: {error}");
+                eprintln!("Could not restore window geometry: {error}");
             }
             // A damaged/unsupported library stays read-only and is reported to the UI.
             app.manage(Arc::new(Mutex::new(library)) as Store);
