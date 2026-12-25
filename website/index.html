@@ -17,15 +17,14 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preload" href="./assets/fonts/saira-condensed-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="./styles.css" />
   <title>Ten Tenths Telemetry | Read the data. Find the tenth.</title>
   <script type="module" src="./main.js"></script>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header gutter" id="top">
+  <header class="site-header gutter">
     <a class="brand" href="#top" aria-label="Ten Tenths Telemetry home"><img src="./assets/ttt-primary.svg" width="46" height="30" alt="" />Ten Tenths Telemetry</a>
     <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
       <a href="#features">Features</a>
@@ -43,19 +42,16 @@
         <canvas id="hero-canvas" role="img" aria-label="A generated lap of the Purdue Grand Prix track, drawn as a wall. Height shows speed. Cyan sections gained time on the reference lap, amber sections lost time."></canvas>
         <noscript><img src="./assets/hero.webp" alt="A generated lap of the Purdue Grand Prix track, drawn as a wall whose height shows speed" /></noscript>
       </div>
-      <h1 class="gutter" id="hero-title">Read the data.<br />Find the tenth.</h1>
+      <div class="hero-copy gutter">
+        <h1 id="hero-title">Read the data. <span>Find the tenth.</span></h1>
+        <p class="lead">Compare laps, see where the time goes, and line it up with your onboard video. Your data stays on your computer.</p>
+        <div class="actions"><a class="button" id="hero-download" href="#download">Download the app</a><a class="more" href="#live-demo">Try the live demo</a></div>
+      </div>
       <div class="hero-foot gutter">
-        <div class="hero-copy">
-          <p>Compare laps, see where the time goes, and line it up with your onboard video. Your data stays on your computer.</p>
-          <div class="actions"><a class="button button-solid" id="hero-download" href="#download">Download the app</a><a class="button" href="#live-demo">Try the live demo</a></div>
-        </div>
-        <div class="hero-side">
-          <dl class="hero-key"><div><dt class="gain">Cyan</dt><dd>faster than the reference lap</dd></div><div><dt class="loss">Amber</dt><dd>slower</dd></div><div><dt>Height</dt><dd>speed</dd></div></dl>
-          <button class="lap-toggle" type="button" hidden>Pause the lap</button>
-        </div>
+        <dl class="hero-key"><div><dt class="gain">Cyan</dt><dd>faster than the reference lap</dd></div><div><dt class="loss">Amber</dt><dd>slower</dd></div><div><dt>Height</dt><dd>speed</dd></div></dl>
+        <button class="lap-toggle" type="button" hidden>Pause the lap</button>
       </div>
     </section>
-    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
 
     <section class="gutter" aria-label="The lap shown above">
       <dl class="figures">
@@ -69,10 +65,11 @@
 
     <section class="features" id="features" aria-labelledby="features-title">
       <div class="section-head gutter">
-        <h2 id="features-title">The whole lap,<br />on one screen</h2>
-        <p>Open an AiM XRK recording and pick two laps. Move along the trace and everything follows, here and in the app: speed, time difference, grip and the view from the seat.</p>
+        <h2 id="features-title">The whole lap, on one screen.</h2>
+        <p class="lead">Open an AiM XRK recording and pick two laps. Move along the trace and everything follows, here and in the app: speed, time difference, grip and the view from the seat.</p>
       </div>
-      <div class="instrument gutter">
+      <div class="cards gutter">
+      <div class="instrument card">
         <dl class="readouts" aria-hidden="true">
           <div><dd data-read="place">Straight 2</dd><dt>On track</dt></div>
           <div><dd><span data-read="speed">47.0</span> mph</dd><dt>Lap 4</dt></div>
@@ -82,53 +79,47 @@
         <canvas id="trace-canvas" role="img" aria-label="Speed around the lap for laps 4 and 2, with the running time difference below. Lap 4 finishes 0.161 seconds ahead."></canvas>
         <div class="scrub"><input id="lap-position" type="range" min="0" max="0.999" step="0.001" value="0.33" aria-label="Position around the lap" /><button class="lap-toggle" type="button" hidden>Pause the lap</button></div>
       </div>
-      <div class="tiles">
-        <article><canvas id="grip-canvas" role="img" aria-label="G-G plot: cornering load across, drive and braking up and down, for both laps"></canvas><h3>Grip, shifts and engine</h3><p>G-G plots, shift analysis, RPM recovery, scatter plots and your own math channels.</p></article>
-        <article><canvas id="sections-canvas" role="img" aria-label="Time gained or lost in each of the eight turns. Turn 6 loses the most, turn 1 gains the most."></canvas><h3>Every section, timed</h3><p>The lap is split into corners and straights by GPS position. You can move the boundaries yourself.</p></article>
-        <article><canvas id="onboard-canvas" role="img" aria-label="Drawing of the track ahead from the driver's seat, with speed and cornering load"></canvas><h3>Onboard, in sync</h3><p>Attach an MP4 or MOV and the footage follows the telemetry cursor.</p></article>
+        <article class="card"><canvas id="grip-canvas" role="img" aria-label="G-G plot: cornering load across, drive and braking up and down, for both laps"></canvas><h3>Grip, shifts and engine</h3><p>G-G plots, shift analysis, RPM recovery, scatter plots and your own math channels.</p></article>
+        <article class="card"><canvas id="sections-canvas" role="img" aria-label="Time gained or lost in each of the eight turns. Turn 6 loses the most, turn 1 gains the most."></canvas><h3>Every section, timed</h3><p>The lap is split into corners and straights by GPS position. You can move the boundaries yourself.</p></article>
+        <article class="card"><canvas id="onboard-canvas" role="img" aria-label="Drawing of the track ahead from the driver's seat, with speed and cornering load"></canvas><h3>Onboard, in sync</h3><p>Attach an MP4 or MOV and the footage follows the telemetry cursor.</p></article>
       </div>
     </section>
 
-    <section class="coach gutter" id="coach" aria-labelledby="coach-title">
-      <h2 id="coach-title">A coach that<br />shows its work</h2>
-      <div>
-        <p>The AI driving coach points at the corners worth a second look and ties each suggestion to the telemetry behind it.</p>
-        <p class="fine">In development, and not included in the downloads below. The browser demo shows the screens with generated data and does not run an AI model.</p>
-      </div>
+    <section class="coach section-head gutter" id="coach" aria-labelledby="coach-title">
+      <h2 id="coach-title">A coach that shows its work.</h2>
+      <p class="lead">The AI driving coach points at the corners worth a second look and ties each suggestion to the telemetry behind it.</p>
+      <p class="fine">In development, and not included in the downloads below. The browser demo shows the screens with generated data and does not run an AI model.</p>
     </section>
 
     <section class="demo" id="live-demo" aria-labelledby="demo-title">
-      <div class="demo-inner gutter">
-        <h2 id="demo-title">Drive it in<br />your browser</h2>
-        <div>
-          <p>The live demo is the real workspace with sample laps of the same track. Nothing to install or upload.</p>
-          <div class="actions"><button class="button button-solid" id="demo-open" type="button">Open the live demo</button><a class="button demo-direct" href="./demo/index.html">Full page</a></div>
-        </div>
+      <div class="section-head gutter">
+        <h2 id="demo-title">Drive it in your browser.</h2>
+        <p class="lead">The live demo is the real workspace with sample laps of the same track. Nothing to install or upload.</p>
+        <div class="actions"><button class="button" id="demo-open" type="button">Open the live demo</button><a class="more demo-direct" href="./demo/index.html">Open it full page</a></div>
       </div>
       <a class="demo-picture gutter" href="./demo/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/workspace.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" /></a>
     </section>
     <dialog class="demo-dialog" aria-labelledby="demo-dialog-title"><div class="demo-dialog-bar"><strong id="demo-dialog-title">Live demo</strong><button id="demo-close" type="button" aria-label="Close interactive demo">Close</button></div><div id="demo-mount"></div></dialog>
 
-    <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
     <section class="download" id="download" aria-labelledby="download-title">
       <div class="section-head gutter">
-        <h2 id="download-title">Download</h2>
-        <p id="hero-version">v0.1.3 available</p>
+        <h2 id="download-title">Download the app.</h2>
+        <p class="lead" id="hero-version">v0.1.3 available</p>
       </div>
-      <div class="platforms">
+      <div class="platforms gutter">
         <article>
           <h3>macOS</h3>
           <p>Apple Silicon (M1 or newer), macOS 13 Ventura or later</p>
-          <a class="button button-solid" id="mac-download" href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg">Download for Mac</a>
+          <a class="button" id="mac-download" href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg">Download for Mac</a>
           <p class="fine" id="mac-version">Version 0.1.3 · DMG installer</p>
-          <div class="notice"><h4>First launch</h4><p>The app isn't notarized by Apple yet, so macOS may ask you to approve it in System Settings → Privacy &amp; Security → Open Anyway. Only open software you trust.</p><a href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/latest" target="_blank" rel="noopener noreferrer">Release notes</a></div>
+          <div class="notice"><h4>First launch</h4><p>The app isn't notarized by Apple yet, so macOS may ask you to approve it in System Settings → Privacy &amp; Security → Open Anyway. Only open software you trust.</p><a href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/latest" class="more" target="_blank" rel="noopener noreferrer">Release notes</a></div>
         </article>
         <article>
           <h3>Windows beta</h3>
           <p>Windows 10 or 11, x64</p>
-          <a class="button button-solid" id="windows-download" href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3-windows-beta.1/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe">Download for Windows</a>
+          <a class="button" id="windows-download" href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3-windows-beta.1/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe">Download for Windows</a>
           <p class="fine">Version 0.1.3 beta 1 · Installer for your user account</p>
-          <div class="notice"><h4>Before you install</h4><p>The installer is unsigned. It hasn't been tested yet on physical Windows 10 or 11 PCs, on mixed-DPI displays or with large recordings. It needs WebView2 and downloads it if it's missing. Windows N also needs the Media Feature Pack.</p><a href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/tag/v0.1.3-windows-beta.1" target="_blank" rel="noopener noreferrer">Beta release notes</a></div>
+          <div class="notice"><h4>Before you install</h4><p>The installer is unsigned. It hasn't been tested yet on physical Windows 10 or 11 PCs, on mixed-DPI displays or with large recordings. It needs WebView2 and downloads it if it's missing. Windows N also needs the Media Feature Pack.</p><a href="https://github.com/dalal35/Ten-Tenths-Telemetry/releases/tag/v0.1.3-windows-beta.1" class="more" target="_blank" rel="noopener noreferrer">Beta release notes</a></div>
         </article>
       </div>
     </section>

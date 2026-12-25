@@ -21,7 +21,9 @@ Vite uses relative asset paths; no server, routing fallback or API key is requir
 
 ## Design
 
-The look follows the "Night lap" direction, based on the BMW M entry in [awesome-design-md](https://github.com/voltagent/awesome-design-md): black canvas, white condensed capitals, light body text, square edges, hairline rules and one three-colour stripe. Cyan (`--gain`) always means time gained and amber (`--loss`) time lost. Fonts are self-hosted; see `assets/fonts/README.md`.
+The look is the "Night lap" direction in Apple's design language, using the Apple entry in [awesome-design-md](https://github.com/voltagent/awesome-design-md). The lap is the product, so the interface stays quiet around it: centred headlines in tight, semibold sentence case, a slim frosted bar, pill buttons beside plain links, round media controls, rounded cards without borders or shadows, and a light download section that ends the dark page.
+
+Text uses San Francisco on Apple devices and Inter everywhere else. Saira is only for telemetry: lap times, readouts and canvas labels. Cyan (`--gain`) always means time gained and amber (`--loss`) time lost, so buttons and links are white, or near-black on light. Fonts are self-hosted; see `assets/fonts/README.md`.
 
 The page draws its own pictures of the lap instead of pasting in app screenshots, so everything shares one style and one cursor:
 

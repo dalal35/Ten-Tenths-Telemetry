@@ -6,7 +6,8 @@ const STRIPS = 1800;
 /** Wall height in metres. A tall base and a small range keep it a ribbon, not a mountain range. */
 const lift = speed => 5 + Math.max(0, (speed - 30) / 57) * 5.5;
 
-export function heroView(canvas) {
+/** `copy` is the text above the lap; the wall and its speed label always start below it. */
+export function heroView(canvas, copy) {
   const outline = positions.map(circuitPoint);
   const middle = axis => (Math.max(...outline.map(p => p[axis])) + Math.min(...outline.map(p => p[axis]))) / 2;
   const centre = {x: middle('x'), y: middle('y')};
@@ -21,7 +22,8 @@ export function heroView(canvas) {
       const depth = distance - Y * Math.cos(pitch) - z * Math.sin(pitch), scale = distance / depth;
       return [X * scale, (Y * Math.sin(pitch) - z * Math.cos(pitch)) * scale, depth];
     };
-    const box = small ? {left: 0.07, right: 0.93, top: 0.3, bottom: 0.7} : {left: 0.25, right: 0.94, top: 0.29, bottom: 0.85};
+    const clear = (copy.offsetTop + copy.offsetHeight + 50) / height;
+    const box = small ? {left: 0.07, right: 0.93, top: clear, bottom: 0.88} : {left: 0.12, right: 0.88, top: clear, bottom: 0.91};
     const points = positions.flatMap(p => { const {x, y} = circuitPoint(p); return [raw(x, y, 0), raw(x, y, lift(speedAt(p, PRIMARY)))]; });
     const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
     const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);

@@ -37,11 +37,11 @@ try{
  await page.close();
 
  // The hero as a still, for visitors without JavaScript and for link previews.
- page=await open('/index.html',{viewport:{width:1440,height:900},reducedMotion:'reduce'},'.site-header,.hero h1,.hero-foot{visibility:hidden}');
+ page=await open('/index.html',{viewport:{width:1440,height:900},reducedMotion:'reduce'},'.site-header,.hero-copy,.hero-foot{visibility:hidden}');
  await settle(page);
  await save(page,'hero.webp',{clip:{x:0,y:0,width:1440,height:900}});
  await page.close();
- page=await open('/index.html',{viewport:{width:1200,height:740},reducedMotion:'reduce'},'.nav-links,.header-download,.hero-foot{visibility:hidden}');
+ page=await open('/index.html',{viewport:{width:1200,height:740},reducedMotion:'reduce'},'.nav-links,.header-download,.hero-copy .actions,.hero-foot{visibility:hidden}');
  await settle(page);
  await save(page,'social.jpg',{clip:{x:0,y:0,width:1200,height:630}});
  console.log('Captured the workspace picture and hero stills, all with generated demo data.');

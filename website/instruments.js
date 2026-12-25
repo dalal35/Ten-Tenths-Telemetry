@@ -2,7 +2,7 @@
 import {circuitPoint, curvatureAt, lateralAt, longitudinalAt, positions, speedAt} from './demo/track';
 import {GAIN, MPH, PRIMARY, REFERENCE, colourOf, corners, differenceAt, lapSections, rgba, sectionAt, signed, speeds} from './lap.js';
 
-const FONT = 'Saira, sans-serif';
+const FONT = 'Saira, sans-serif', TEXT = '-apple-system, BlinkMacSystemFont, Inter, sans-serif';
 const line = (q, points) => { q.beginPath(); points.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)); };
 const dot = (q, x, y, r = 4.5) => { q.fillStyle = '#fff'; q.beginPath(); q.arc(x, y, r, 0, Math.PI * 2); q.fill(); };
 
@@ -25,7 +25,7 @@ export function traceView(canvas) {
     for (const corner of corners) { q.fillStyle = 'rgba(255,255,255,.045)'; q.fillRect(at.x(corner.start), 0, at.x(corner.end) - at.x(corner.start), at.end); }
     q.font = `600 ${small ? 13 : 16}px ${FONT}`; q.textAlign = 'center';
     corners.forEach((corner, i) => { q.fillStyle = rgba(colourOf(corner.delta), 1); q.fillText(small ? `${i + 1}` : corner.label, at.x((corner.start + corner.end) / 2), height - 10); });
-    q.lineWidth = 1; q.textAlign = 'left'; q.font = '400 13px Inter, sans-serif';
+    q.lineWidth = 1; q.textAlign = 'left'; q.font = `400 13px ${TEXT}`;
     for (const v of [20, 30, 40, 50]) { q.strokeStyle = 'rgba(255,255,255,.09)'; line(q, [[0, at.speed(v)], [width, at.speed(v)]]); q.stroke(); q.fillStyle = '#9a9a9a'; q.fillText(`${v}${v === 50 ? ' mph' : ''}`, 0, at.speed(v) - 6); }
     // The wall from the hero, laid flat.
     for (let i = 1; i < speeds.length; i++) {
@@ -64,7 +64,7 @@ export function gripView(canvas) {
     q.clearRect(0, 0, width, height); q.lineWidth = 1; q.strokeStyle = 'rgba(255,255,255,.13)';
     for (const g of [1, 2]) { q.beginPath(); q.arc(x, y, g * scale, 0, Math.PI * 2); q.stroke(); }
     line(q, [[0, y], [width, y]]); q.stroke(); line(q, [[x, 0], [x, height]]); q.stroke();
-    q.fillStyle = '#9a9a9a'; q.font = '400 13px Inter, sans-serif'; q.textAlign = 'left';
+    q.fillStyle = '#9a9a9a'; q.font = `400 13px ${TEXT}`; q.textAlign = 'left';
     q.fillText('1 g', x + scale * 0.72 + 5, y + scale * 0.72 + 12); q.fillText('2 g', x + scale * 1.42 + 5, y + scale * 1.42 + 12);
     for (const [lap, colour, size] of [[REFERENCE, 'rgba(255,255,255,.4)', 1.1], [PRIMARY, rgba(GAIN, 0.9), 1.6]]) {
       q.fillStyle = colour;

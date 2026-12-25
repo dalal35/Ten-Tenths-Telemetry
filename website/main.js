@@ -26,7 +26,7 @@ import {createStage} from './stage.js';
 
   const canvas = name => document.querySelector(`#${name}-canvas`);
   const lap = createStage({
-    views: [heroView(canvas('hero')), traceView(canvas('trace')), gripView(canvas('grip')), sectionsView(canvas('sections')), onboardView(canvas('onboard'))],
+    views: [heroView(canvas('hero'), document.querySelector('.hero-copy')), traceView(canvas('trace')), gripView(canvas('grip')), sectionsView(canvas('sections')), onboardView(canvas('onboard'))],
     toggles: [...document.querySelectorAll('.lap-toggle')],
     slider: document.querySelector('#lap-position'),
     onMove: readouts(document.querySelector('.readouts'))

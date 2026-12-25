@@ -46,7 +46,7 @@ export function createStage({views, toggles, slider, onMove}) {
   }
   function update() {
     for (const stage of stages) stage.canvas.dataset.state = allowed() && stage.visible ? 'running' : 'still';
-    for (const toggle of toggles) { toggle.hidden = still.matches; toggle.textContent = paused ? 'Play the lap' : 'Pause the lap'; }
+    for (const toggle of toggles) { toggle.hidden = still.matches; toggle.dataset.paused = String(paused); toggle.textContent = paused ? 'Play the lap' : 'Pause the lap'; }
     if (running()) { if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); } }
     else { cancelAnimationFrame(frame); frame = 0; show(true); }
   }
