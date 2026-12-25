@@ -142,7 +142,7 @@ will validate the actual pushed revision and supersede these local artifact reco
 | Shared processing | Existing validation, sampling grid, bounded consumer callbacks, progress/status/errors and async worker retained; Apple bridge and Apple build/framework path unchanged |
 | Pixels | Validated BGR/signed stride/padding, top-down owned RGB8/gray8, rotation and bounded bilinear downsampling; no new FFmpeg/OpenCV/runtime executable |
 | Persistence | Same-directory exclusive Windows temp, sync/close/replace, cleanup only of owned files; backups prepared before primary so no fallible write follows a successful primary replacement; Mac ordering retained |
-| Desktop | Shared neutral copy and shortcut hints, canvas DPR repaint without state reset; Windows-only window-state plugin and visible work-area clamp; narrow header-drag capability |
+| Desktop | Shared neutral copy and shortcut hints, canvas DPR repaint without state reset; window-state plugin and visible work-area clamp on Windows (macOS uses AppKit's saved window frame); narrow header-drag capability |
 | Packaging | Windows override: NSIS `currentUser`, x64 target, silent WebView2 download bootstrapper, six-resolution ICO; app identity/version remain `com.dalal35.apextelemetry` / `0.1.0` |
 | Release | Existing workflow extended with macOS/Windows native jobs, tests, staging and restricted permissions; publisher depends on both and verifies complete same-run assets before publishing a draft beta |
 

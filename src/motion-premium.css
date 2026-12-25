@@ -29,8 +29,7 @@
 .app.premium .video-view-switch button[aria-pressed=true]{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .app.premium .titlebar .workspace-switch .workspace-selection{display:block;position:absolute;inset:0;height:auto;z-index:-1;border:1px solid var(--glass-interactive-border);border-radius:var(--radius-control);background:var(--glass-interactive-fill);box-shadow:var(--glass-interactive-shadow)}
 .app.premium .axis-switch .control-selection,.app.premium .video-view-selection{border:1px solid var(--glass-interactive-border)}
-/* Diffusion stays on the moving leaf only. Refraction is skipped: an SVG filter
-   re-evaluated every frame of a glide costs more than it shows. */
+/* Diffusion stays on the moving leaf only. */
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   :root[data-glass-quality=full] .app.premium :is(.titlebar .workspace-selection,.axis-switch .control-selection,.video-view-selection,.selection-plate.session){backdrop-filter:blur(var(--glass-control-blur)) saturate(120%);-webkit-backdrop-filter:blur(var(--glass-control-blur)) saturate(120%)}
 }

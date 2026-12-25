@@ -1,4 +1,6 @@
-//! Window geometry validation shared by tests; native restoration is Windows-only.
+//! Reopen the main window where it was closed. Windows uses the window-state plugin
+//! and the geometry validation below; macOS uses AppKit's own saved window frame.
+#[cfg(any(windows, test))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Rect {
     x: i32,
@@ -7,6 +9,7 @@ struct Rect {
     height: u32,
 }
 
+#[cfg(any(windows, test))]
 fn visible_rect(window: Rect, areas: &[Rect]) -> Option<Rect> {
     let overlap = |area: &Rect| {
         let width = (i64::from(window.x) + i64::from(window.width))
@@ -200,5 +203,24 @@ pub(crate) fn restore(app: &tauri::App) -> tauri::Result<()> {
         window.set_position(PhysicalPosition::new(fitted.x, fitted.y))?;
     }
     window.restore_state(StateFlags::MAXIMIZED)?;
+    Ok(())
+}
+
+#[cfg(target_os = "macos")]
+pub(crate) fn restore(app: &tauri::App) -> tauri::Result<()> {
+    use objc2_app_kit::NSWindow;
+    use objc2_foundation::ns_string;
+    use tauri::Manager;
+    let Some(window) = app.get_webview_window("main") else {
+        return Ok(());
+    };
+    // The window-state plugin saves pixels, which are ambiguous between a Retina and
+    // an external display, and its restores finish too late to validate here. AppKit
+    // saves points and moves a window from a disconnected display back on screen.
+    // SAFETY: Tauri owns this live NSWindow and runs setup on the main thread.
+    let window = unsafe { &*window.ns_window()?.cast::<NSWindow>() };
+    let name = ns_string!("main");
+    window.setFrameUsingName(name);
+    window.setFrameAutosaveName(name);
     Ok(())
 }

@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom/client';
 import {MotionConfig} from 'motion/react';
 import App from '../../src/App';
 import {motionTokens} from '../../src/motion';
-import {GlassDefinitions,initializeGlassMaterials} from '../../src/GlassMaterials';
+import {initializeGlassMaterials} from '../../src/GlassMaterials';
 // Same stylesheets, in the same order, as src/main.tsx.
 import '../../src/styles.css';
 import '../../src/explorer.css';
@@ -26,4 +26,4 @@ function Demo(){
   <App/>
  </div>;
 }
-ReactDOM.createRoot(document.getElementById('root')!).render(<><GlassDefinitions/><MotionConfig reducedMotion="user" transition={motionTokens.spring}><Demo/></MotionConfig></>);
+ReactDOM.createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user" transition={motionTokens.spring}><Demo/></MotionConfig>);
