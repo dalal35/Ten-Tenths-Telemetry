@@ -1,6 +1,6 @@
 # Windows-only development
 
-Keep the published macOS 0.1.3 application and production release workflow intact.
+Keep the published releases and the production release workflow intact.
 Use the manually dispatched **Windows development** workflow on `windows-latest`:
 
 ```sh

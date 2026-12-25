@@ -2,7 +2,7 @@
 
 Release owner checks this list against the exact commit to be tagged. A branch
 build is validation only; publication requires a matching `v<version>` tag and
-successful selected-platform jobs from that tag's workflow run. The default release scope is Windows only; set `RELEASE_PLATFORMS` to `macos` or `all` to resume those releases.
+successful selected-platform jobs from that tag's workflow run. The repository variable `RELEASE_PLATFORMS` is `all`, so releases cover Mac and Windows; without it the workflow falls back to Windows only.
 
 ## Preflight checklist
 

@@ -19,10 +19,10 @@ export async function verifyDownloads({browser,url}) {
           await expect(page.locator(selector)).toHaveAttribute('href','#download');
           await expect(page.locator(selector)).toContainText('Download');
         }
-        await expect(page.locator('#mac-download')).toHaveAttribute('href',outcome==='online'?'https://example.com/latest.dmg':'https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3/Ten-Tenths-Telemetry_0.1.3_aarch64.dmg');
-        await expect(page.locator('#hero-version')).toHaveText(outcome==='online'?'v9.0.0 available':'v0.1.3 available');
-        await expect(page.locator('#mac-version')).toHaveText(outcome==='online'?'Version 9.0.0 · DMG installer':'Version 0.1.3 · DMG installer');
-        await expect(page.locator('#windows-download')).toHaveAttribute('href','https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.1.3-windows-beta.1/Ten-Tenths-Telemetry_0.1.3_x64-setup.exe');
+        await expect(page.locator('#mac-download')).toHaveAttribute('href',outcome==='online'?'https://example.com/latest.dmg':'https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.2.0/Ten-Tenths-Telemetry_0.2.0_aarch64.dmg');
+        await expect(page.locator('#hero-version')).toHaveText(outcome==='online'?'v9.0.0 available':'v0.2.0 available');
+        await expect(page.locator('#mac-version')).toHaveText(outcome==='online'?'Version 9.0.0 · DMG installer':'Version 0.2.0 · DMG installer');
+        await expect(page.locator('#windows-download')).toHaveAttribute('href','https://github.com/dalal35/Ten-Tenths-Telemetry/releases/download/v0.2.0/Ten-Tenths-Telemetry_0.2.0_x64-setup.exe');
         await page.unroute('https://api.github.com/**');
       }
     } finally {await context.close();}

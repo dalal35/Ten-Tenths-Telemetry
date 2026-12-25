@@ -89,9 +89,10 @@ acceptance machine.
   builds after 0.1.3 download YouTube footage and play the cached copy instead of
   embedding YouTube's player, so the error 153 reported for 0.1.3 no longer applies.
 
-The Windows beta distribution is documented in the
+From 0.2.0 on, Mac and Windows ship together in the same release. The 0.1.3
+Windows build was a separate prerelease, documented in its
 [release notes](release-notes-0.1.3-windows-beta.1.md), including full validation
-run 39297826514 and its exact build revision. The Windows beta release label is
+run 39297826514 and its exact build revision. Its release label is
 `v0.1.3-windows-beta.1`; the application and installer retain version `0.1.3`.
 The published macOS v0.1.3 release and existing release tags are preserved.
 
