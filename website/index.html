@@ -51,7 +51,7 @@
         </div>
         <div class="hero-side">
           <dl class="hero-key"><div><dt class="gain">Cyan</dt><dd>faster than the reference lap</dd></div><div><dt class="loss">Amber</dt><dd>slower</dd></div><div><dt>Height</dt><dd>speed</dd></div></dl>
-          <button class="hero-toggle" id="hero-toggle" type="button" hidden>Pause the lap</button>
+          <button class="lap-toggle" type="button" hidden>Pause the lap</button>
         </div>
       </div>
     </section>
@@ -70,13 +70,22 @@
     <section class="features" id="features" aria-labelledby="features-title">
       <div class="section-head gutter">
         <h2 id="features-title">The whole lap,<br />on one screen</h2>
-        <p>Open an AiM XRK recording and pick two laps. Move along any trace and the track map, the running time difference and every other channel follow.</p>
+        <p>Open an AiM XRK recording and pick two laps. Move along the trace and everything follows, here and in the app: speed, time difference, grip and the view from the seat.</p>
       </div>
-      <div class="gutter"><div class="screenshot" role="region" tabindex="0" aria-label="Screenshot of the telemetry workspace"><img src="./assets/telemetry.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="The telemetry workspace: speed, RPM, throttle and brake traces for two laps, the track map, and time gained or lost in each section" /></div></div>
+      <div class="instrument gutter">
+        <dl class="readouts" aria-hidden="true">
+          <div><dd data-read="place">Straight 2</dd><dt>On track</dt></div>
+          <div><dd><span data-read="speed">47.0</span> mph</dd><dt>Lap 4</dt></div>
+          <div><dd><span data-read="reference">46.9</span> mph</dd><dt>Lap 2, dashed</dt></div>
+          <div><dd class="gain" data-read="difference">−0.110 s</dd><dt>To lap 2</dt></div>
+        </dl>
+        <canvas id="trace-canvas" role="img" aria-label="Speed around the lap for laps 4 and 2, with the running time difference below. Lap 4 finishes 0.161 seconds ahead."></canvas>
+        <div class="scrub"><input id="lap-position" type="range" min="0" max="0.999" step="0.001" value="0.33" aria-label="Position around the lap" /><button class="lap-toggle" type="button" hidden>Pause the lap</button></div>
+      </div>
       <div class="tiles">
-        <article><img src="./assets/grip.webp" width="960" height="660" loading="lazy" decoding="async" alt="G-G plot comparing the grip used on two laps" /><h3>Grip, shifts and engine</h3><p>G-G plots, shift analysis, RPM recovery, scatter plots and your own math channels.</p></article>
-        <article><img src="./assets/sections.webp" width="960" height="660" loading="lazy" decoding="async" alt="List of corners and straights with the time gained or lost in each" /><h3>Every section, timed</h3><p>The lap is split into corners and straights by GPS position. You can move the boundaries yourself.</p></article>
-        <article><img src="./assets/video.webp" width="960" height="660" loading="lazy" decoding="async" alt="Illustrated onboard view playing in step with speed, RPM and gear" /><h3>Onboard, in sync</h3><p>Attach an MP4 or MOV and the footage follows the telemetry cursor.</p></article>
+        <article><canvas id="grip-canvas" role="img" aria-label="G-G plot: cornering load across, drive and braking up and down, for both laps"></canvas><h3>Grip, shifts and engine</h3><p>G-G plots, shift analysis, RPM recovery, scatter plots and your own math channels.</p></article>
+        <article><canvas id="sections-canvas" role="img" aria-label="Time gained or lost in each of the eight turns. Turn 6 loses the most, turn 1 gains the most."></canvas><h3>Every section, timed</h3><p>The lap is split into corners and straights by GPS position. You can move the boundaries yourself.</p></article>
+        <article><canvas id="onboard-canvas" role="img" aria-label="Drawing of the track ahead from the driver's seat, with speed and cornering load"></canvas><h3>Onboard, in sync</h3><p>Attach an MP4 or MOV and the footage follows the telemetry cursor.</p></article>
       </div>
     </section>
 
@@ -96,6 +105,7 @@
           <div class="actions"><button class="button button-solid" id="demo-open" type="button">Open the live demo</button><a class="button demo-direct" href="./demo/index.html">Full page</a></div>
         </div>
       </div>
+      <a class="demo-picture gutter" href="./demo/index.html" tabindex="-1" aria-hidden="true"><img src="./assets/workspace.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="" /></a>
     </section>
     <dialog class="demo-dialog" aria-labelledby="demo-dialog-title"><div class="demo-dialog-bar"><strong id="demo-dialog-title">Live demo</strong><button id="demo-close" type="button" aria-label="Close interactive demo">Close</button></div><div id="demo-mount"></div></dialog>
 

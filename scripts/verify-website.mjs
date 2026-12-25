@@ -46,14 +46,29 @@ try {
   assert.ok(lit.gain>500&&lit.loss>200,`Hero shows gained and lost time: ${JSON.stringify(lit)}`);
   const moving=await picture();
   await expect.poll(async()=>await picture()!==moving,{message:'Hero lap moves'}).toBe(true);
-  await page.getByRole('button',{name:'Pause the lap'}).click();
+  await page.locator('.hero .lap-toggle').click();
   await state('still');
   const held=await picture();
   await page.waitForTimeout(250);
   assert.equal(await picture(),held,'Paused hero holds still');
-  await page.getByRole('button',{name:'Play the lap'}).click();
+  await expect(page.locator('.instrument .lap-toggle')).toHaveText('Play the lap');
+  await page.locator('.hero .lap-toggle').click();
   await state('running');
-  await page.locator('#coach').scrollIntoViewIfNeeded();
+  // Every feature drawing follows the same cursor, by slider or by mouse.
+  const drawings=['trace','grip','sections','onboard'].map(name=>page.locator(`#${name}-canvas`));
+  const pictures=()=>Promise.all(drawings.map(canvas=>canvas.evaluate(el=>el.toDataURL())));
+  const slider=page.getByRole('slider',{name:'Position around the lap'});
+  await slider.fill('0.12');
+  await expect(page.locator('[data-read=place]')).toHaveText('Turn 1');
+  const turnOne=await pictures();
+  await slider.fill('0.74');
+  await expect(page.locator('[data-read=place]')).toHaveText('Turn 6');
+  (await pictures()).forEach((picture,i)=>assert.notEqual(picture,turnOne[i],'Drawing follows the slider'));
+  await drawings[0].hover({position:{x:5,y:80}});
+  await expect(page.locator('[data-read=place]')).toHaveText('Start / finish');
+  await page.mouse.move(0,0);
+  await page.locator('.instrument .lap-toggle').click();
+  await page.locator('#coach').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
   await state('still');
   await expect(page.locator('.nav-links a[aria-current]')).toHaveCount(1);
   for(const image of await page.locator('main img').all()){
@@ -62,7 +77,7 @@ try {
   }
   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
   await state('running');
-  await page.locator('#demo-open').click();
+  await page.locator('.demo-picture').click({position:{x:300,y:80}});
   await expect(page.locator('dialog')).toBeVisible();
   await state('still');
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().filter(animation=>animation.playState==='running').length),{message:'Landing animation work stops during interactive demo'}).toBe(0);
@@ -170,7 +185,7 @@ try {
   await page.reload();
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto','Reduced motion disables smooth scrolling');
   await state('still');
-  await expect(page.locator('#hero-toggle')).toBeHidden();
+  await expect(page.locator('#features .lap-toggle')).toBeHidden();
   await page.screenshot({path:'test-results/website-homepage-mobile.png',fullPage:true,animations:'disabled'});
   await expect(page.locator('#hero-download')).toHaveText(/Download/);
   await page.locator('#hero-download').click();

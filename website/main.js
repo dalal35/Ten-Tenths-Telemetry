@@ -1,4 +1,6 @@
-import {createHero} from './hero.js';
+import {heroView} from './hero.js';
+import {gripView, onboardView, readouts, sectionsView, traceView} from './instruments.js';
+import {createStage} from './stage.js';
 
 /* Landing interactions; the React workspace is loaded only on request. */
 (() => {
@@ -22,10 +24,16 @@ import {createHero} from './hero.js';
   nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
 
-  const hero = createHero(document.querySelector('#hero-canvas'), document.querySelector('#hero-toggle'));
+  const canvas = name => document.querySelector(`#${name}-canvas`);
+  const lap = createStage({
+    views: [heroView(canvas('hero')), traceView(canvas('trace')), gripView(canvas('grip')), sectionsView(canvas('sections')), onboardView(canvas('onboard'))],
+    toggles: [...document.querySelectorAll('.lap-toggle')],
+    slider: document.querySelector('#lap-position'),
+    onMove: readouts(document.querySelector('.readouts'))
+  });
 
   const dialog = document.querySelector('.demo-dialog');
-  document.querySelector('#demo-open').addEventListener('click',() => {
+  const openDemo = () => {
     if (!document.querySelector('#demo-mount iframe')) {
       const frame = document.createElement('iframe');
       frame.title = 'Interactive Ten Tenths Telemetry workspace with synthetic sample data';
@@ -33,10 +41,12 @@ import {createHero} from './hero.js';
       document.querySelector('#demo-mount').append(frame);
     }
     dialog.showModal();
-    hero?.suspend();
-  });
+    lap.suspend();
+  };
+  document.querySelector('#demo-open').addEventListener('click',openDemo);
+  document.querySelector('.demo-picture').addEventListener('click',event => { if (event.metaKey || event.ctrlKey || event.shiftKey) return; event.preventDefault(); openDemo(); });
   document.querySelector('#demo-close').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=> { hero?.resume(); document.querySelector('#demo-open').focus(); });
+  dialog.addEventListener('close',()=> { lap.resume(); document.querySelector('#demo-open').focus(); });
   window.addEventListener('message',event=> { if (event.origin===location.origin && event.source===document.querySelector('#demo-mount iframe')?.contentWindow && event.data==='demo:escape') dialog.close(); });
   const sections = [...document.querySelectorAll('main section[id]')];
   const links = [...document.querySelectorAll('.nav-links a')];
@@ -76,6 +86,6 @@ import {createHero} from './hero.js';
     } finally { clearTimeout(timer); }
   }
   hydrateLatestRelease();
-  window.addEventListener('pagehide',()=> { hero?.suspend(); sectionObserver.disconnect(); });
-  window.addEventListener('pageshow',event=> { if (event.persisted) { hero?.resume(); sections.forEach(section=>sectionObserver.observe(section)); } });
+  window.addEventListener('pagehide',()=> { lap.suspend(); sectionObserver.disconnect(); });
+  window.addEventListener('pageshow',event=> { if (event.persisted) { lap.resume(); sections.forEach(section=>sectionObserver.observe(section)); } });
 })();
